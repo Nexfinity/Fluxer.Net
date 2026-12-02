@@ -45,6 +45,24 @@ public class MemberUpdateTests
     }
 
     [Test]
+    public void CachedMemberKeepsItsGuildWhenAnEventOmitsTheGuildId()
+    {
+        FluxerClient client = new("Bot test");
+        SocketGuild guild = new(client);
+        guild.Update(new GuildJson { Id = 10, Name = "Test" });
+
+        guild.AddOrUpdateMember(JsonConvert.DeserializeObject<GuildMemberJson>(MemberJson, FluxerClient._restSerializer)!);
+        SocketGuildMember member =
+            guild.AddOrUpdateMember(JsonConvert.DeserializeObject<GuildMemberJson>(MemberJson, FluxerClient._restSerializer)!);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(member.GuildId, Is.EqualTo(10));
+            Assert.That(member.Guild, Is.SameAs(guild));
+        });
+    }
+
+    [Test]
     public void MemberReadsProfileFlagsAndMentionPreference()
     {
         GuildMemberJson json = JsonConvert.DeserializeObject<GuildMemberJson>(MemberJson, FluxerClient._restSerializer)!;

@@ -236,6 +236,8 @@ public class SocketGuild : Guild
         if (Members.TryGetValue(json.Id, out SocketGuildMember member))
         {
             member.Update(json);
+            member.GuildId = Id;
+            member.Guild = this;
             return member;
         }
         else
