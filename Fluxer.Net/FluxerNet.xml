@@ -19619,6 +19619,13 @@
             Raised when the API answers a request with a non-success status code.
             </summary>
         </member>
+        <member name="M:Fluxer.Net.Rest.FluxerBaseApiClient.ParseError(System.String)">
+            <summary>
+            Reads the error body of a non-success response.
+            </summary>
+            <param name="body">The response body.</param>
+            <returns>The parsed error, or null when the body is empty or is not JSON, such as a gateway's HTML error page.</returns>
+        </member>
         <member name="M:Fluxer.Net.Rest.FluxerBaseApiClient.SendRequestAsync``2(System.Net.Http.HttpMethod,System.String,``1,System.Boolean,System.Boolean,System.Collections.Generic.ICollection{System.Collections.Generic.KeyValuePair{System.String,System.ValueTuple{System.Net.Http.HttpContent,System.String}}},Fluxer.Net.Rest.RequestOptions)">
             <summary>
             Makes an HTTP request with both request and response bodies.

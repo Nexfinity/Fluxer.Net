@@ -61,6 +61,26 @@ public class FluxerBaseApiClient
     /// </summary>
     public event HttpErrorEvent HttpError;
 
+    /// <summary>
+    /// Reads the error body of a non-success response.
+    /// </summary>
+    /// <param name="body">The response body.</param>
+    /// <returns>The parsed error, or null when the body is empty or is not JSON, such as a gateway's HTML error page.</returns>
+    internal static FluxerErrorJson? ParseError(string body)
+    {
+        if (string.IsNullOrWhiteSpace(body))
+            return null;
+
+        try
+        {
+            return JsonConvert.DeserializeObject<FluxerErrorJson>(body, FluxerClient._restSerializer);
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
     internal void Initialize()
     {
         HttpClient = _config.HttpClient ?? new(new HttpClientHandler
@@ -164,7 +184,7 @@ public class FluxerBaseApiClient
 
         if (!result.IsSuccessStatusCode)
         {
-            FluxerErrorJson? json = JsonConvert.DeserializeObject<FluxerErrorJson>(resp, FluxerClient._restSerializer);
+            FluxerErrorJson? json = ParseError(resp);
             HttpError?.Invoke(json, result);
 
             if (throwOnNonSuccess)
@@ -211,7 +231,7 @@ public class FluxerBaseApiClient
 
         if (!result.IsSuccessStatusCode)
         {
-            FluxerErrorJson? json = JsonConvert.DeserializeObject<FluxerErrorJson>(resp, FluxerClient._restSerializer);
+            FluxerErrorJson? json = ParseError(resp);
             HttpError?.Invoke(json, result);
 
             if (throwOnNonSuccess)
@@ -272,7 +292,7 @@ public class FluxerBaseApiClient
 
         if (!result.IsSuccessStatusCode)
         {
-            FluxerErrorJson? json = JsonConvert.DeserializeObject<FluxerErrorJson>(resp, FluxerClient._restSerializer);
+            FluxerErrorJson? json = ParseError(resp);
             HttpError?.Invoke(json, result);
 
             if (throwOnNonSuccess)
@@ -326,7 +346,7 @@ public class FluxerBaseApiClient
 
         if (!result.IsSuccessStatusCode)
         {
-            FluxerErrorJson? json = JsonConvert.DeserializeObject<FluxerErrorJson>(resp, FluxerClient._restSerializer);
+            FluxerErrorJson? json = ParseError(resp);
             HttpError?.Invoke(json, result);
 
             if (throwOnNonSuccess)
@@ -397,7 +417,7 @@ public class FluxerBaseApiClient
 
         if (!result.IsSuccessStatusCode)
         {
-            FluxerErrorJson? json = JsonConvert.DeserializeObject<FluxerErrorJson>(resp, FluxerClient._restSerializer);
+            FluxerErrorJson? json = ParseError(resp);
             HttpError?.Invoke(json, result);
 
             if (throwOnNonSuccess)
@@ -446,7 +466,7 @@ public class FluxerBaseApiClient
 
         if (!result.IsSuccessStatusCode)
         {
-            FluxerErrorJson? json = JsonConvert.DeserializeObject<FluxerErrorJson>(resp, FluxerClient._restSerializer);
+            FluxerErrorJson? json = ParseError(resp);
             HttpError?.Invoke(json, result);
 
             if (throwOnNonSuccess)
