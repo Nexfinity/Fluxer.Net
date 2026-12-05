@@ -85,6 +85,9 @@ public class Instance : Entity, IInstance
                 IsDirectMessagesDisabled = json.Community.IsDirectMessagesDisabled,
                 IsSingleCommunity = json.Community.IsSingleCommunity,
                 SingleCommunityGuildId = json.Community.SingleCommunityGuildId,
+                IsFriendsDisabled = json.Community.IsFriendsDisabled,
+                IsPersonalNotesEnabled = json.Community.IsPersonalNotesEnabled,
+                IsGuildCreationEnabled = json.Community.IsGuildCreationEnabled,
             },
             Endpoints = new InstanceEndpoints
             {
@@ -94,19 +97,38 @@ public class Instance : Entity, IInstance
                 ApiPublic = json.Endpoints.ApiPublic,
                 WebApp = json.Endpoints.WebApp,
                 Static = json.Endpoints.Static,
+                UploadRelay = json.Endpoints.UploadRelay,
                 Gateway = json.Endpoints.Gateway,
                 Gift = json.Endpoints.Gift,
                 Invite = json.Endpoints.Invite,
                 Marketing = json.Endpoints.Marketing,
                 Media = json.Endpoints.Media,
+                Docs = json.Endpoints.Docs,
             },
             Features = new InstanceFeatures
             {
-                IsPresignedAttachmentUploads = json.Features.IsPresignedAttachmentUploads,
-                IsEmailsEnabled = json.Features.IsEmailsEnabled,
-                IsSelfHosted = json.Features.IsSelfHosted,
-                IsStripeEnabled = json.Features.IsStripeEnabled,
                 IsVoiceEnabled = json.Features.IsVoiceEnabled,
+                IsStripeEnabled = json.Features.IsStripeEnabled,
+                IsPremiumEnabled = json.Features.IsPremiumEnabled,
+                IsSelfHosted = json.Features.IsSelfHosted,
+                IsPresignedAttachmentUploads = json.Features.IsPresignedAttachmentUploads,
+                IsProxyAttachments = json.Features.IsProxyAttachments,
+                IsEmailsEnabled = json.Features.IsEmailsEnabled,
+                IsPhoneVerificationEnabled = json.Features.IsPhoneVerificationEnabled,
+                IsDiscoveryEnabled = json.Features.IsDiscoveryEnabled,
+                AccountIdentity = json.Features.AccountIdentity,
+                TagStyle = json.Features.TagStyle,
+                IsDesktopModulesEnabled = json.Features.IsDesktopModulesEnabled,
+                AccountDeletionGracePeriodHours = json.Features.AccountDeletionGracePeriodHours,
+                IsIdentifierFirst = json.Features.IsIdentifierFirst,
+                IsInstanceAccountsEnabled = json.Features.IsInstanceAccountsEnabled,
+                IsEmailCodesEnabled = json.Features.IsEmailCodesEnabled,
+                IsDateOfBirthStepEnabled = json.Features.IsDateOfBirthStepEnabled,
+                InstanceAccountAvailability = json.Features.InstanceAccountAvailability,
+                InteractionTier = json.Features.InteractionTier,
+                GuildJoinGate = json.Features.GuildJoinGate,
+                EmailDeliveryState = json.Features.EmailDeliveryState,
+                VerificationBasis = json.Features.VerificationBasis,
             },
             Gifs = new InstanceGifs
             {
@@ -138,6 +160,12 @@ public class Instance : Entity, IInstance
                 IsBlueSkyEnabled = json.Services.IsBlueSkyEnabled,
                 IsGifEnabled = json.Services.IsGifEnabled,
                 IsYouTubeEnabled = json.Services.IsYouTubeEnabled,
+                ConnectionProviders = json.Services.ConnectionProviders != null ? json.Services.ConnectionProviders.Select(x => new InstanceConnection
+                {
+                    Id = x.Id,
+                    Name = x.Name,
+                    IconUrl = x.IconUrl,
+                }).ToArray() : Array.Empty<InstanceConnection>()
             },
             SSO = new InstanceSSO
             {
@@ -190,6 +218,9 @@ public class InstanceEndpoints : IInstanceEndpoints
     public string Media { get; internal set; }
 
     /// <inheritdoc />
+    public string? UploadRelay { get; internal set; }
+
+    /// <inheritdoc />
     public string Static { get; internal set; }
 
     /// <inheritdoc />
@@ -206,6 +237,9 @@ public class InstanceEndpoints : IInstanceEndpoints
 
     /// <inheritdoc />
     public string WebApp { get; internal set; }
+
+    /// <inheritdoc />
+    public string? Docs { get; internal set; }
 }
 
 /// <inheritdoc />
@@ -235,13 +269,64 @@ public class InstanceFeatures : IInstanceFeatures
     public bool IsStripeEnabled { get; internal set; }
 
     /// <inheritdoc />
+    public bool IsPremiumEnabled { get; internal set; }
+
+    /// <inheritdoc />
     public bool IsSelfHosted { get; internal set; }
 
     /// <inheritdoc />
     public bool IsPresignedAttachmentUploads { get; internal set; }
 
     /// <inheritdoc />
+    public bool IsProxyAttachments { get; internal set; }
+
+    /// <inheritdoc />
     public bool IsEmailsEnabled { get; internal set; }
+
+    /// <inheritdoc />
+    public bool IsPhoneVerificationEnabled { get; internal set; }
+
+    /// <inheritdoc />
+    public bool IsDiscoveryEnabled { get; internal set; }
+
+    /// <inheritdoc />
+    public string AccountIdentity { get; internal set; }
+
+    /// <inheritdoc />
+    public string TagStyle { get; internal set; }
+
+    /// <inheritdoc />
+    public bool IsDesktopModulesEnabled { get; internal set; }
+
+    /// <inheritdoc />
+    public int AccountDeletionGracePeriodHours { get; internal set; }
+
+    /// <inheritdoc />
+    public bool IsIdentifierFirst { get; internal set; }
+
+    /// <inheritdoc />
+    public bool IsInstanceAccountsEnabled { get; internal set; }
+
+    /// <inheritdoc />
+    public bool IsEmailCodesEnabled { get; internal set; }
+
+    /// <inheritdoc />
+    public bool IsDateOfBirthStepEnabled { get; internal set; }
+
+    /// <inheritdoc />
+    public string InstanceAccountAvailability { get; internal set; }
+
+    /// <inheritdoc />
+    public string InteractionTier { get; internal set; }
+
+    /// <inheritdoc />
+    public string GuildJoinGate { get; internal set; }
+
+    /// <inheritdoc />
+    public string EmailDeliveryState { get; internal set; }
+
+    /// <inheritdoc />
+    public string VerificationBasis { get; internal set; }
 }
 
 /// <inheritdoc />
@@ -303,6 +388,15 @@ public class InstanceCommunity : IInstanceCommunity
 
     /// <inheritdoc />
     public bool IsDirectMessagesDisabled { get; internal set; }
+
+    /// <inheritdoc />
+    public bool IsFriendsDisabled { get; internal set; }
+
+    /// <inheritdoc />
+    public bool IsPersonalNotesEnabled { get; internal set; }
+
+    /// <inheritdoc />
+    public bool IsGuildCreationEnabled { get; internal set; }
 }
 
 /// <inheritdoc />
@@ -318,6 +412,26 @@ public class InstanceServices : IInstanceServices
 
     /// <inheritdoc />
     public bool IsBlueSkyEnabled { get; internal set; }
+
+    /// <inheritdoc />
+    public InstanceConnection[] ConnectionProviders { get; internal set; } = Array.Empty<InstanceConnection>();
+
+    IInstanceConnection[] IInstanceServices.ConnectionProviders => ConnectionProviders;
+}
+
+/// <inheritdoc />
+public class InstanceConnection : IInstanceConnection
+{
+    internal InstanceConnection() { }
+
+    /// <inheritdoc />
+    public string Id { get; internal set; }
+
+    /// <inheritdoc />
+    public string Name { get; internal set; }
+
+    /// <inheritdoc />
+    public string? IconUrl { get; internal set; }
 }
 
 /// <inheritdoc />

@@ -26,9 +26,9 @@ public class FluxerConfig
 
     /// <summary>
     /// The base URL of the Fluxer REST API. The {v} placeholder is replaced with <see cref="Version"/>.
-    /// Defaults to "https://api.fluxer.app/v{v}".
+    /// Defaults to "https://fluxer.com/api/v{v}".
     /// </summary>
-    public string ApiBaseUrl { get; set; } = "https://api.fluxer.app/v{v}";
+    public string ApiBaseUrl { get; set; } = "https://fluxer.com/api/v{v}";
 
     /// <summary>
     /// The API version number. Defaults to 1. It replaces the {v} placeholder in <see cref="ApiBaseUrl"/>.
@@ -36,9 +36,9 @@ public class FluxerConfig
     public int Version { get; set; } = 1;
 
     /// <summary>
-    /// The gateway WebSocket URL. It must use JSON encoding. Defaults to "wss://gateway.fluxer.app/?v=1&amp;encoding=json".
+    /// The gateway WebSocket URL. It must use JSON encoding. Defaults to "wss://gateway.fluxer.com/?v=1&amp;encoding=json".
     /// </summary>
-    public string GatewayUrl { get; set; } = "wss://gateway.fluxer.app/?v=1&encoding=json";
+    public string GatewayUrl { get; set; } = "wss://gateway.fluxer.com/?v=1&encoding=json";
 
     /// <summary>
     /// Whether the media, static, web, admin, invite and gift URLs are taken from the <c>endpoints</c> an instance
@@ -198,6 +198,6 @@ public class FluxerConfig
     /// <summary>
     /// The URL of the instance's web app.
     /// </summary>
-    public string WebUrl { get; set; } = "https://web.fluxer.app";
+    public string WebUrl { get; set; } = "https://fluxer.com";
 
 }

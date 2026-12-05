@@ -17,7 +17,7 @@ public class MessageChannelMention
     /// The name of the mentioned channel.
     /// </summary>
     [JsonProperty("name")]
-    public string Name { get; set; } = string.Empty;
+    public string Name { get; set; } 
 
     /// <summary>
     /// The type of the mentioned channel.

@@ -5,7 +5,7 @@ namespace Fluxer.Net;
 /// <summary>
 /// Where and how to upload one planned file.
 /// </summary>
-public class AttachmentUploadPlan
+public class AttachmentUploadPlanJson
 {
     /// <summary>
     /// The identifier given when planning.
@@ -17,7 +17,7 @@ public class AttachmentUploadPlan
     /// The original name of the file.
     /// </summary>
     [JsonProperty("filename")]
-    public string Filename { get; set; } = string.Empty;
+    public string Filename { get; set; }
 
     /// <summary>
     /// The expected size of the file in bytes.
@@ -29,19 +29,19 @@ public class AttachmentUploadPlan
     /// The MIME type the file must be uploaded with.
     /// </summary>
     [JsonProperty("content_type")]
-    public string ContentType { get; set; } = string.Empty;
+    public string ContentType { get; set; }
 
     /// <summary>
     /// The upload key to reference when sending the message.
     /// </summary>
     [JsonProperty("upload_filename")]
-    public string UploadFilename { get; set; } = string.Empty;
+    public string UploadFilename { get; set; }
 
     /// <summary>
     /// <c>singlepart</c> for one PUT to <see cref="UploadUrl"/>, or <c>multipart</c> for one PUT per entry in <see cref="Parts"/>.
     /// </summary>
     [JsonProperty("upload_mode")]
-    public string UploadMode { get; set; } = string.Empty;
+    public string UploadMode { get; set; }
 
     /// <summary>
     /// Whether the file is uploaded in parts.
@@ -71,13 +71,13 @@ public class AttachmentUploadPlan
     /// The URL for each part, in order.
     /// </summary>
     [JsonProperty("parts")]
-    public AttachmentUploadPart[]? Parts { get; set; }
+    public AttachmentUploadPartJson[]? Parts { get; set; }
 }
 
 /// <summary>
 /// One part of a multipart upload.
 /// </summary>
-public class AttachmentUploadPart
+public class AttachmentUploadPartJson
 {
     /// <summary>
     /// The part number, starting at 1.
@@ -89,11 +89,11 @@ public class AttachmentUploadPart
     /// The URL to PUT this part to.
     /// </summary>
     [JsonProperty("upload_url")]
-    public string UploadUrl { get; set; } = string.Empty;
+    public string UploadUrl { get; set; }
 }
 
 internal class AttachmentUploadPlanListJson
 {
     [JsonProperty("attachments")]
-    public AttachmentUploadPlan[] Attachments { get; set; } = Array.Empty<AttachmentUploadPlan>();
+    public AttachmentUploadPlanJson[] Attachments { get; set; } = Array.Empty<AttachmentUploadPlanJson>();
 }

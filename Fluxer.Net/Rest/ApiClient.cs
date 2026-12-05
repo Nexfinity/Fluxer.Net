@@ -93,11 +93,11 @@ public class FluxerApiClient : FluxerBaseApiClient
     /// Gets the instance's community badge catalog, one page at a time or by badge ID.
     /// </summary>
     /// <param name="ids">Up to 100 badge IDs to look up.</param>
-    /// <param name="after">The <see cref="InstanceBadges.Next"/> cursor of the previous page.</param>
+    /// <param name="after">The <see cref="InstanceBadgesJson.Next"/> cursor of the previous page.</param>
     /// <param name="options">Request options, such as the audit log reason.</param>
     /// <returns>The badge page, or null when the request fails.</returns>
     /// <exception cref="ArgumentOutOfRangeException">More than 100 badge IDs are passed in <paramref name="ids"/>.</exception>
-    public async Task<InstanceBadges?> GetInstanceBadgesAsync(IEnumerable<ulong>? ids = null, string? after = null, RequestOptions? options = null)
+    public async Task<InstanceBadgesJson?> GetInstanceBadgesAsync(IEnumerable<ulong>? ids = null, string? after = null, RequestOptions? options = null)
     {
         List<ulong>? idList = ids?.ToList();
         if (idList?.Count > 100)
@@ -107,7 +107,7 @@ public class FluxerApiClient : FluxerBaseApiClient
             .With("ids", idList == null ? string.Empty : string.Join(",", idList))
             .With("after", after ?? string.Empty)
             .Build();
-        return await SendRequestAsync<InstanceBadges>(HttpMethod.Get, route, false, options: options);
+        return await SendRequestAsync<InstanceBadgesJson>(HttpMethod.Get, route, false, options: options);
     }
 
     /// <summary>
@@ -1255,7 +1255,7 @@ public class FluxerApiClient : FluxerBaseApiClient
     /// <see cref="UploadAttachmentAsync"/> does the whole upload for one file.
     /// </summary>
     /// <returns>One plan for each file</returns>
-    public async Task<IReadOnlyList<AttachmentUploadPlan>> PlanAttachmentUploadsAsync(ulong channelId, IEnumerable<PlannedAttachmentUpload> files, RequestOptions? options = null)
+    public async Task<IReadOnlyList<AttachmentUploadPlanJson>> PlanAttachmentUploadsAsync(ulong channelId, IEnumerable<PlannedAttachmentUpload> files, RequestOptions? options = null)
     {
         AttachmentUploadPlanListJson json = await SendRequestAsync<AttachmentUploadPlanListJson, PlanAttachmentUploadsRequest>(HttpMethod.Post, $"/channels/{channelId}/attachments", new PlanAttachmentUploadsRequest
         {
@@ -1289,7 +1289,7 @@ public class FluxerApiClient : FluxerBaseApiClient
     private async Task<UploadedAttachment> UploadSeekableAttachmentAsync(ulong channelId, Stream source, string filename, string contentType, RequestOptions? options, CancellationToken token)
     {
         long size = source.Length - source.Position;
-        AttachmentUploadPlan plan = (await PlanAttachmentUploadsAsync(channelId, new[]
+        AttachmentUploadPlanJson plan = (await PlanAttachmentUploadsAsync(channelId, new[]
         {
             new PlannedAttachmentUpload { Id = 0, Filename = filename, FileSize = size, ContentType = contentType }
         }, options)).Single();
@@ -1297,7 +1297,7 @@ public class FluxerApiClient : FluxerBaseApiClient
         if (plan.IsMultipart)
         {
             long partSize = plan.PartSize ?? throw new InvalidOperationException($"Fluxer asked for a multipart upload of {filename} without a part size.");
-            foreach (AttachmentUploadPart part in (plan.Parts ?? Array.Empty<AttachmentUploadPart>()).OrderBy(x => x.PartNumber))
+            foreach (AttachmentUploadPartJson part in (plan.Parts ?? Array.Empty<AttachmentUploadPartJson>()).OrderBy(x => x.PartNumber))
             {
                 token.ThrowIfCancellationRequested();
                 byte[] chunk = new byte[Math.Min(partSize, size - (part.PartNumber - 1) * partSize)];

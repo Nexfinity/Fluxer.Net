@@ -100,6 +100,10 @@ public class InstanceEndpointsJson : IInstanceEndpoints
     public string Media { get; set; }
 
     /// <inheritdoc />
+    [JsonProperty("upload_relay")]
+    public string? UploadRelay { get; set; }
+
+    /// <inheritdoc />
     [JsonProperty("static_cdn")]
     public string Static { get; set; }
 
@@ -122,6 +126,10 @@ public class InstanceEndpointsJson : IInstanceEndpoints
     /// <inheritdoc />
     [JsonProperty("webapp")]
     public string WebApp { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("docs")]
+    public string? Docs { get; set; }
 }
 
 /// <inheritdoc />
@@ -153,6 +161,10 @@ public class InstanceFeaturesJson : IInstanceFeatures
     public bool IsStripeEnabled { get; set; }
 
     /// <inheritdoc />
+    [JsonProperty("premium_enabled")]
+    public bool IsPremiumEnabled { get; set; }
+
+    /// <inheritdoc />
     [JsonProperty("self_hosted")]
     public bool IsSelfHosted { get; set; }
 
@@ -161,8 +173,72 @@ public class InstanceFeaturesJson : IInstanceFeatures
     public bool IsPresignedAttachmentUploads { get; set; }
 
     /// <inheritdoc />
+    [JsonProperty("proxy_attachments_through_api")]
+    public bool IsProxyAttachments { get; set; }
+
+    /// <inheritdoc />
     [JsonProperty("emails_enabled")]
     public bool IsEmailsEnabled { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("phone_verification_enabled")]
+    public bool IsPhoneVerificationEnabled { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("discovery_enabled")]
+    public bool IsDiscoveryEnabled { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("account_identity")]
+    public string AccountIdentity { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("tag_style")]
+    public string TagStyle { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("desktop_modules_enabled")]
+    public bool IsDesktopModulesEnabled { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("account_deletion_grace_period_hours")]
+    public int AccountDeletionGracePeriodHours { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("identifier_first")]
+    public bool IsIdentifierFirst { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("instant_accounts")]
+    public bool IsInstanceAccountsEnabled { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("email_codes")]
+    public bool IsEmailCodesEnabled { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("date_of_birth_step")]
+    public bool IsDateOfBirthStepEnabled { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("instant_account_availability")]
+    public string InstanceAccountAvailability { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("interaction_tier")]
+    public string InteractionTier { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("guild_join_gate")]
+    public string GuildJoinGate { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("email_delivery_state")]
+    public string EmailDeliveryState { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("verification_basis")]
+    public string VerificationBasis { get; set; }
 }
 
 /// <inheritdoc />
@@ -228,6 +304,18 @@ public class InstanceCommunityJson : IInstanceCommunity
     /// <inheritdoc />
     [JsonProperty("direct_messages_disabled")]
     public bool IsDirectMessagesDisabled { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("friends_disabled")]
+    public bool IsFriendsDisabled { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("personal_notes_enabled")]
+    public bool IsPersonalNotesEnabled { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("guild_create_access")]
+    public bool IsGuildCreationEnabled { get; set; }
 }
 
 /// <inheritdoc />
@@ -244,6 +332,28 @@ public class InstanceServicesJson : IInstanceServices
     /// <inheritdoc />
     [JsonProperty("bluesky_enabled")]
     public bool IsBlueSkyEnabled { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("connection_providers")]
+    public InstanceConnectionJson[] ConnectionProviders { get; set; } = Array.Empty<InstanceConnectionJson>();
+
+    IInstanceConnection[] IInstanceServices.ConnectionProviders => ConnectionProviders;
+}
+
+/// <inheritdoc />
+public class InstanceConnectionJson : IInstanceConnection
+{
+    /// <inheritdoc />
+    [JsonProperty("id")]
+    public string Id { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("name")]
+    public string Name { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("icon_url")]
+    public string? IconUrl { get; set; }
 }
 
 /// <inheritdoc />

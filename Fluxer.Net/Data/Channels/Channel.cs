@@ -197,9 +197,13 @@ public class Channel : PartialChannel, IChannel
                 }
                 break;
             case ChannelType.GuildVoice:
-            case ChannelType.GuildStageVoice:
                 {
                     data = new VoiceChannel(client);
+                }
+                break;
+            case ChannelType.GuildStageVoice:
+                {
+                    data = new StageChannel(client);
                 }
                 break;
             case ChannelType.DM:

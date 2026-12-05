@@ -5065,6 +5065,11 @@
             The cached guild this channel belongs to.
             </summary>
         </member>
+        <member name="T:Fluxer.Net.IStageChannel">
+            <summary>
+            A guild stage channel.
+            </summary>
+        </member>
         <member name="T:Fluxer.Net.ITextable">
             <summary>
             Marks a channel that messages can be sent to.
@@ -5342,6 +5347,11 @@
             A cached personal notes channel for the current user.
             </summary>
         </member>
+        <member name="T:Fluxer.Net.SocketStageChannel">
+            <summary>
+            A cached guild voice or stage channel.
+            </summary>
+        </member>
         <member name="T:Fluxer.Net.SocketTextChannel">
             <summary>
             A cached guild text channel.
@@ -5352,7 +5362,7 @@
         </member>
         <member name="T:Fluxer.Net.SocketVoiceChannel">
             <summary>
-            A cached guild voice or stage channel.
+            A cached guild voice channel.
             </summary>
         </member>
         <member name="P:Fluxer.Net.SocketVoiceChannel.VoiceStates">
@@ -5368,6 +5378,11 @@
         </member>
         <member name="M:Fluxer.Net.SocketVoiceChannel.DisconnectAsync">
             <inheritdoc />
+        </member>
+        <member name="T:Fluxer.Net.StageChannel">
+            <summary>
+            A guild stage channel.
+            </summary>
         </member>
         <member name="T:Fluxer.Net.SystemChannelFlags">
             <summary>
@@ -5394,7 +5409,7 @@
         </member>
         <member name="T:Fluxer.Net.VoiceChannel">
             <summary>
-            A guild voice or stage channel.
+            A guild voice channel.
             </summary>
         </member>
         <member name="M:Fluxer.Net.VoiceChannel.ConnectAsync(System.Boolean,System.Boolean,System.Threading.CancellationToken)">
@@ -8833,6 +8848,11 @@
             Allows management and editing of webhooks.
             </summary>
         </member>
+        <member name="F:Fluxer.Net.ChannelPermission.RequestToSpeak">
+            <summary>
+            Allows requesting to speak in stage channels.
+            </summary>
+        </member>
         <member name="F:Fluxer.Net.ChannelPermission.ManageThreads">
             <summary>
             Allows management of threads (archiving, locking, deleting).
@@ -8975,6 +8995,9 @@
         </member>
         <member name="P:Fluxer.Net.ChannelPermissions.ManageWebhooks">
             <inheritdoc cref="F:Fluxer.Net.ChannelPermission.ManageWebhooks" />
+        </member>
+        <member name="P:Fluxer.Net.ChannelPermissions.RequestToSpeak">
+            <inheritdoc cref="F:Fluxer.Net.ChannelPermission.RequestToSpeak" />
         </member>
         <member name="P:Fluxer.Net.ChannelPermissions.ManageThreads">
             <inheritdoc cref="F:Fluxer.Net.ChannelPermission.ManageThreads" />
@@ -9161,6 +9184,11 @@
             Allows management and editing of emojis, stickers, and soundboard sounds.
             </summary>
         </member>
+        <member name="F:Fluxer.Net.GuildPermission.RequestToSpeak">
+            <summary>
+            Allows requesting to speak in stage channels.
+            </summary>
+        </member>
         <member name="F:Fluxer.Net.GuildPermission.ManageThreads">
             <summary>
             Allows management of threads (archiving, locking, deleting).
@@ -9331,6 +9359,9 @@
         </member>
         <member name="P:Fluxer.Net.GuildPermissions.ManageExpressions">
             <inheritdoc cref="F:Fluxer.Net.GuildPermission.ManageExpressions" />
+        </member>
+        <member name="P:Fluxer.Net.GuildPermissions.RequestToSpeak">
+            <inheritdoc cref="F:Fluxer.Net.GuildPermission.RequestToSpeak" />
         </member>
         <member name="P:Fluxer.Net.GuildPermissions.ManageThreads">
             <inheritdoc cref="F:Fluxer.Net.GuildPermission.ManageThreads" />
@@ -21970,7 +22001,7 @@
             The channel type, always a private thread.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.Rest.CreatePrivateThreadRequest.Invitable">
+        <member name="P:Fluxer.Net.Rest.CreatePrivateThreadRequest.IsInvitable">
             <summary>
             Whether members who are not thread moderators can add members, on a private thread (null = true)
             </summary>
@@ -22970,7 +23001,7 @@
         <member name="P:Fluxer.Net.FluxerConfig.ApiBaseUrl">
             <summary>
             The base URL of the Fluxer REST API. The {v} placeholder is replaced with <see cref="P:Fluxer.Net.FluxerConfig.Version"/>.
-            Defaults to "https://api.fluxer.app/v{v}".
+            Defaults to "https://fluxer.com/api/v{v}".
             </summary>
         </member>
         <member name="P:Fluxer.Net.FluxerConfig.Version">
@@ -22980,7 +23011,7 @@
         </member>
         <member name="P:Fluxer.Net.FluxerConfig.GatewayUrl">
             <summary>
-            The gateway WebSocket URL. It must use JSON encoding. Defaults to "wss://gateway.fluxer.app/?v=1&amp;encoding=json".
+            The gateway WebSocket URL. It must use JSON encoding. Defaults to "wss://gateway.fluxer.com/?v=1&amp;encoding=json".
             </summary>
         </member>
         <member name="P:Fluxer.Net.FluxerConfig.DiscoverEndpoints">

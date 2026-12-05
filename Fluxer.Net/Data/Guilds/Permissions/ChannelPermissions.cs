@@ -115,6 +115,9 @@ public class ChannelPermissions
     /// <inheritdoc cref="ChannelPermission.ManageWebhooks" />
     public bool ManageWebhooks => RawValue.HasFlag(ChannelPermission.ManageWebhooks);
 
+    /// <inheritdoc cref="ChannelPermission.RequestToSpeak" />
+    public bool RequestToSpeak => RawValue.HasFlag(ChannelPermission.RequestToSpeak);
+
     /// <inheritdoc cref="ChannelPermission.ManageThreads" />
     public bool ManageThreads => RawValue.HasFlag(ChannelPermission.ManageThreads);
 

@@ -1,7 +1,7 @@
 ﻿namespace Fluxer.Net;
 
 /// <summary>
-/// A guild voice or stage channel.
+/// A guild voice channel.
 /// </summary>
 public class VoiceChannel : TextChannel, IVoiceChannel
 {

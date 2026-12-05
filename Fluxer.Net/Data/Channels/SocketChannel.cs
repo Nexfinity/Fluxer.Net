@@ -47,9 +47,16 @@ public abstract class SocketChannel : Channel
                 }
                 break;
             case ChannelType.GuildVoice:
-            case ChannelType.GuildStageVoice:
                 {
                     data = new SocketVoiceChannel(client)
+                    {
+                        Guild = guild
+                    };
+                }
+                break;
+            case ChannelType.GuildStageVoice:
+                {
+                    data = new SocketStageChannel(client)
                     {
                         Guild = guild
                     };

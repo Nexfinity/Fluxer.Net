@@ -169,10 +169,10 @@ public enum GuildPermission : ulong
     // </summary>
     //UseApplicationCommands = 1UL << 31,
 
-    // <summary>
-    // Allows requesting to speak in stage channels.
-    // </summary>
-    //RequestToSpeak = 1UL << 32,
+    /// <summary>
+    /// Allows requesting to speak in stage channels.
+    /// </summary>
+    RequestToSpeak = 1UL << 32,
 
     // <summary>
     // Allows managing guild events.
