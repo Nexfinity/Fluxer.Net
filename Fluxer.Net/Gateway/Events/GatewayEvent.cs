@@ -21,7 +21,7 @@ public abstract class GatewayEventBase
     /// <summary>
     /// The name of the event.
     /// </summary>
-    public string Name { get; internal set; } = string.Empty;
+    public string Name { get; internal set; } 
 
     /// <summary>
     /// The number of subscribed handlers.

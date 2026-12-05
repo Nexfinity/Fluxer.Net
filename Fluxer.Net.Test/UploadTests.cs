@@ -1,6 +1,6 @@
-using System.Text;
 using Fluxer.Net.Rest;
 using Newtonsoft.Json;
+using System.Text;
 
 namespace Fluxer.Net.Test;
 
@@ -73,7 +73,7 @@ public class UploadTests
         (FluxerClient client, RecordingHandler handler) = Create(
             "{\"version\":\"v1\",\"badges\":[{\"id\":\"5\",\"name\":\"Partner\",\"asset_url\":\"https://x.test/b.webp\",\"position\":0}],\"next\":null}");
 
-        InstanceBadges? badges = await client.Rest.GetInstanceBadgesAsync(new ulong[] { 5, 6 });
+        InstanceBadgesJson? badges = await client.Rest.GetInstanceBadgesAsync(new ulong[] { 5, 6 });
 
         Assert.Multiple(() =>
         {

@@ -17,7 +17,7 @@ public class PlannedAttachmentUpload
     /// The name of the file, 1 to 255 characters.
     /// </summary>
     [JsonProperty("filename")]
-    public string Filename { get; set; } = string.Empty;
+    public string Filename { get; set; } 
 
     /// <summary>
     /// The size of the file in bytes.
@@ -47,7 +47,7 @@ public class UploadedAttachment : AttachmentJson
     /// The upload key Fluxer gave the file.
     /// </summary>
     [JsonProperty("upload_filename")]
-    public string UploadFilename { get; set; } = string.Empty;
+    public string UploadFilename { get; set; } 
 
     /// <summary>
     /// The size of the uploaded file in bytes.

@@ -5065,6 +5065,11 @@
             The cached guild this channel belongs to.
             </summary>
         </member>
+        <member name="T:Fluxer.Net.IStageChannel">
+            <summary>
+            A guild stage channel.
+            </summary>
+        </member>
         <member name="T:Fluxer.Net.ITextable">
             <summary>
             Marks a channel that messages can be sent to.
@@ -5342,6 +5347,11 @@
             A cached personal notes channel for the current user.
             </summary>
         </member>
+        <member name="T:Fluxer.Net.SocketStageChannel">
+            <summary>
+            A cached guild voice or stage channel.
+            </summary>
+        </member>
         <member name="T:Fluxer.Net.SocketTextChannel">
             <summary>
             A cached guild text channel.
@@ -5352,7 +5362,7 @@
         </member>
         <member name="T:Fluxer.Net.SocketVoiceChannel">
             <summary>
-            A cached guild voice or stage channel.
+            A cached guild voice channel.
             </summary>
         </member>
         <member name="P:Fluxer.Net.SocketVoiceChannel.VoiceStates">
@@ -5368,6 +5378,11 @@
         </member>
         <member name="M:Fluxer.Net.SocketVoiceChannel.DisconnectAsync">
             <inheritdoc />
+        </member>
+        <member name="T:Fluxer.Net.StageChannel">
+            <summary>
+            A guild stage channel.
+            </summary>
         </member>
         <member name="T:Fluxer.Net.SystemChannelFlags">
             <summary>
@@ -5394,7 +5409,7 @@
         </member>
         <member name="T:Fluxer.Net.VoiceChannel">
             <summary>
-            A guild voice or stage channel.
+            A guild voice channel.
             </summary>
         </member>
         <member name="M:Fluxer.Net.VoiceChannel.ConnectAsync(System.Boolean,System.Boolean,System.Threading.CancellationToken)">
@@ -8833,6 +8848,11 @@
             Allows management and editing of webhooks.
             </summary>
         </member>
+        <member name="F:Fluxer.Net.ChannelPermission.RequestToSpeak">
+            <summary>
+            Allows requesting to speak in stage channels.
+            </summary>
+        </member>
         <member name="F:Fluxer.Net.ChannelPermission.ManageThreads">
             <summary>
             Allows management of threads (archiving, locking, deleting).
@@ -8975,6 +8995,9 @@
         </member>
         <member name="P:Fluxer.Net.ChannelPermissions.ManageWebhooks">
             <inheritdoc cref="F:Fluxer.Net.ChannelPermission.ManageWebhooks" />
+        </member>
+        <member name="P:Fluxer.Net.ChannelPermissions.RequestToSpeak">
+            <inheritdoc cref="F:Fluxer.Net.ChannelPermission.RequestToSpeak" />
         </member>
         <member name="P:Fluxer.Net.ChannelPermissions.ManageThreads">
             <inheritdoc cref="F:Fluxer.Net.ChannelPermission.ManageThreads" />
@@ -9161,6 +9184,11 @@
             Allows management and editing of emojis, stickers, and soundboard sounds.
             </summary>
         </member>
+        <member name="F:Fluxer.Net.GuildPermission.RequestToSpeak">
+            <summary>
+            Allows requesting to speak in stage channels.
+            </summary>
+        </member>
         <member name="F:Fluxer.Net.GuildPermission.ManageThreads">
             <summary>
             Allows management of threads (archiving, locking, deleting).
@@ -9331,6 +9359,9 @@
         </member>
         <member name="P:Fluxer.Net.GuildPermissions.ManageExpressions">
             <inheritdoc cref="F:Fluxer.Net.GuildPermission.ManageExpressions" />
+        </member>
+        <member name="P:Fluxer.Net.GuildPermissions.RequestToSpeak">
+            <inheritdoc cref="F:Fluxer.Net.GuildPermission.RequestToSpeak" />
         </member>
         <member name="P:Fluxer.Net.GuildPermissions.ManageThreads">
             <inheritdoc cref="F:Fluxer.Net.GuildPermission.ManageThreads" />
@@ -10949,77 +10980,77 @@
         <member name="P:Fluxer.Net.AttachmentJson.IsExpired">
             <inheritdoc />
         </member>
-        <member name="T:Fluxer.Net.AttachmentUploadPlan">
+        <member name="T:Fluxer.Net.AttachmentUploadPlanJson">
             <summary>
             Where and how to upload one planned file.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.AttachmentUploadPlan.Id">
+        <member name="P:Fluxer.Net.AttachmentUploadPlanJson.Id">
             <summary>
             The identifier given when planning.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.AttachmentUploadPlan.Filename">
+        <member name="P:Fluxer.Net.AttachmentUploadPlanJson.Filename">
             <summary>
             The original name of the file.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.AttachmentUploadPlan.FileSize">
+        <member name="P:Fluxer.Net.AttachmentUploadPlanJson.FileSize">
             <summary>
             The expected size of the file in bytes.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.AttachmentUploadPlan.ContentType">
+        <member name="P:Fluxer.Net.AttachmentUploadPlanJson.ContentType">
             <summary>
             The MIME type the file must be uploaded with.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.AttachmentUploadPlan.UploadFilename">
+        <member name="P:Fluxer.Net.AttachmentUploadPlanJson.UploadFilename">
             <summary>
             The upload key to reference when sending the message.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.AttachmentUploadPlan.UploadMode">
+        <member name="P:Fluxer.Net.AttachmentUploadPlanJson.UploadMode">
             <summary>
-            <c>singlepart</c> for one PUT to <see cref="P:Fluxer.Net.AttachmentUploadPlan.UploadUrl"/>, or <c>multipart</c> for one PUT per entry in <see cref="P:Fluxer.Net.AttachmentUploadPlan.Parts"/>.
+            <c>singlepart</c> for one PUT to <see cref="P:Fluxer.Net.AttachmentUploadPlanJson.UploadUrl"/>, or <c>multipart</c> for one PUT per entry in <see cref="P:Fluxer.Net.AttachmentUploadPlanJson.Parts"/>.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.AttachmentUploadPlan.IsMultipart">
+        <member name="P:Fluxer.Net.AttachmentUploadPlanJson.IsMultipart">
             <summary>
             Whether the file is uploaded in parts.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.AttachmentUploadPlan.UploadUrl">
+        <member name="P:Fluxer.Net.AttachmentUploadPlanJson.UploadUrl">
             <summary>
             The URL to PUT the whole file to, for a single-part upload.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.AttachmentUploadPlan.UploadId">
+        <member name="P:Fluxer.Net.AttachmentUploadPlanJson.UploadId">
             <summary>
             The multipart upload identifier, needed to finish the upload.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.AttachmentUploadPlan.PartSize">
+        <member name="P:Fluxer.Net.AttachmentUploadPlanJson.PartSize">
             <summary>
             The size in bytes of every part except the last.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.AttachmentUploadPlan.Parts">
+        <member name="P:Fluxer.Net.AttachmentUploadPlanJson.Parts">
             <summary>
             The URL for each part, in order.
             </summary>
         </member>
-        <member name="T:Fluxer.Net.AttachmentUploadPart">
+        <member name="T:Fluxer.Net.AttachmentUploadPartJson">
             <summary>
             One part of a multipart upload.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.AttachmentUploadPart.PartNumber">
+        <member name="P:Fluxer.Net.AttachmentUploadPartJson.PartNumber">
             <summary>
             The part number, starting at 1.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.AttachmentUploadPart.UploadUrl">
+        <member name="P:Fluxer.Net.AttachmentUploadPartJson.UploadUrl">
             <summary>
             The URL to PUT this part to.
             </summary>
@@ -12387,6 +12418,11 @@
             The base URL of media.
             </summary>
         </member>
+        <member name="P:Fluxer.Net.IInstanceEndpoints.UploadRelay">
+            <summary>
+            The base URL of upload relay.
+            </summary>
+        </member>
         <member name="P:Fluxer.Net.IInstanceEndpoints.Static">
             <summary>
             The base URL of static assets.
@@ -12415,6 +12451,11 @@
         <member name="P:Fluxer.Net.IInstanceEndpoints.WebApp">
             <summary>
             The base URL of the web app.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceEndpoints.Docs">
+            <summary>
+            The URL for the docs.
             </summary>
         </member>
         <member name="T:Fluxer.Net.IInstanceCaptcha">
@@ -12452,6 +12493,11 @@
             Whether Stripe billing is enabled.
             </summary>
         </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.IsPremiumEnabled">
+            <summary>
+            Whether premium is enabled.
+            </summary>
+        </member>
         <member name="P:Fluxer.Net.IInstanceFeatures.IsSelfHosted">
             <summary>
             Whether the instance is self-hosted.
@@ -12462,9 +12508,89 @@
             Whether attachments are uploaded with presigned URLs.
             </summary>
         </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.IsProxyAttachments">
+            <summary>
+            Whether attachments point to a proxy API.
+            </summary>
+        </member>
         <member name="P:Fluxer.Net.IInstanceFeatures.IsEmailsEnabled">
             <summary>
             Whether the instance sends emails.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.IsPhoneVerificationEnabled">
+            <summary>
+            Whether phone verification is enabled.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.IsDiscoveryEnabled">
+            <summary>
+            Whether discovery is enabled.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.AccountIdentity">
+            <summary>
+             Type of accounts enabled either email or username.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.TagStyle">
+            <summary>
+            Type of discriminator style used for accounts either random or none.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.IsDesktopModulesEnabled">
+            <summary>
+            Whether desktop app loads downloadable modules.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.AccountDeletionGracePeriodHours">
+            <summary>
+            Hours for deletion request or 0 if permanent.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.IsIdentifierFirst">
+            <summary>
+            Whether accounts need to identify first.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.IsInstanceAccountsEnabled">
+            <summary>
+            Whether users can create accounts without an email.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.IsEmailCodesEnabled">
+            <summary>
+            Whether email codes are enabled.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.IsDateOfBirthStepEnabled">
+            <summary>
+            Whether account registration prompts date of birth.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.InstanceAccountAvailability">
+            <summary>
+            Type of instance account availability.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.InteractionTier">
+            <summary>
+            Whether the default tier is legacy or enforced.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.GuildJoinGate">
+            <summary>
+            Type of join gate applied for account verification, off, visits_capable or always.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.EmailDeliveryState">
+            <summary>
+            Type of email delivery sent, on, off_username_mode, off_disabled or off_incomplete,
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceFeatures.VerificationBasis">
+            <summary>
+            Type of verification used, confirmed_email or local_credential.
             </summary>
         </member>
         <member name="T:Fluxer.Net.IInstanceGifs">
@@ -12547,6 +12673,21 @@
             Whether direct messages are disabled.
             </summary>
         </member>
+        <member name="P:Fluxer.Net.IInstanceCommunity.IsFriendsDisabled">
+            <summary>
+            Whether friend requests are disabled.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceCommunity.IsPersonalNotesEnabled">
+            <summary>
+            Whether personal notes is enabled.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceCommunity.IsGuildCreationEnabled">
+            <summary>
+            Whether users can create communities.
+            </summary>
+        </member>
         <member name="T:Fluxer.Net.IInstanceServices">
             <summary>
             The third-party services an instance has enabled.
@@ -12565,6 +12706,31 @@
         <member name="P:Fluxer.Net.IInstanceServices.IsBlueSkyEnabled">
             <summary>
             Whether the Bluesky service is enabled.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceServices.ConnectionProviders">
+            <summary>
+            Custom account connections.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.IInstanceConnection">
+            <summary>
+            Custom account connection.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceConnection.Id">
+            <summary>
+            Connection id.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceConnection.Name">
+            <summary>
+            Connection display name.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceConnection.IconUrl">
+            <summary>
+            Connection icon.
             </summary>
         </member>
         <member name="T:Fluxer.Net.IInstanceLimits">
@@ -12717,6 +12883,41 @@
             Whether registration asks for a date of birth.
             </summary>
         </member>
+        <member name="T:Fluxer.Net.IInstanceBadge">
+            <summary>
+            A community badge, as listed in <see cref="P:Fluxer.Net.PartialGuild.BadgeIds"/>.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceBadge.Id">
+            <summary>
+            The ID of the badge.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceBadge.Name">
+            <summary>
+            The name of the badge.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceBadge.Description">
+            <summary>
+            The text shown under the name when hovering over the badge.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceBadge.AssetUrl">
+            <summary>
+            The URL of the badge image.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceBadge.Href">
+            <summary>
+            The link the badge opens, if any.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IInstanceBadge.Position">
+            <summary>
+            The position of the badge in the catalog.
+            </summary>
+        </member>
         <member name="T:Fluxer.Net.IMentionable">
             <summary>
             An object that can be mentioned in a message.
@@ -12789,6 +12990,9 @@
         <member name="P:Fluxer.Net.InstanceEndpoints.Media">
             <inheritdoc />
         </member>
+        <member name="P:Fluxer.Net.InstanceEndpoints.UploadRelay">
+            <inheritdoc />
+        </member>
         <member name="P:Fluxer.Net.InstanceEndpoints.Static">
             <inheritdoc />
         </member>
@@ -12805,6 +13009,9 @@
             <inheritdoc />
         </member>
         <member name="P:Fluxer.Net.InstanceEndpoints.WebApp">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceEndpoints.Docs">
             <inheritdoc />
         </member>
         <member name="T:Fluxer.Net.InstanceCaptcha">
@@ -12828,13 +13035,64 @@
         <member name="P:Fluxer.Net.InstanceFeatures.IsStripeEnabled">
             <inheritdoc />
         </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.IsPremiumEnabled">
+            <inheritdoc />
+        </member>
         <member name="P:Fluxer.Net.InstanceFeatures.IsSelfHosted">
             <inheritdoc />
         </member>
         <member name="P:Fluxer.Net.InstanceFeatures.IsPresignedAttachmentUploads">
             <inheritdoc />
         </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.IsProxyAttachments">
+            <inheritdoc />
+        </member>
         <member name="P:Fluxer.Net.InstanceFeatures.IsEmailsEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.IsPhoneVerificationEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.IsDiscoveryEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.AccountIdentity">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.TagStyle">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.IsDesktopModulesEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.AccountDeletionGracePeriodHours">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.IsIdentifierFirst">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.IsInstanceAccountsEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.IsEmailCodesEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.IsDateOfBirthStepEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.InstanceAccountAvailability">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.InteractionTier">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.GuildJoinGate">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.EmailDeliveryState">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeatures.VerificationBasis">
             <inheritdoc />
         </member>
         <member name="T:Fluxer.Net.InstanceGifs">
@@ -12885,6 +13143,15 @@
         <member name="P:Fluxer.Net.InstanceCommunity.IsDirectMessagesDisabled">
             <inheritdoc />
         </member>
+        <member name="P:Fluxer.Net.InstanceCommunity.IsFriendsDisabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceCommunity.IsPersonalNotesEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceCommunity.IsGuildCreationEnabled">
+            <inheritdoc />
+        </member>
         <member name="T:Fluxer.Net.InstanceServices">
             <inheritdoc />
         </member>
@@ -12895,6 +13162,21 @@
             <inheritdoc />
         </member>
         <member name="P:Fluxer.Net.InstanceServices.IsBlueSkyEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceServices.ConnectionProviders">
+            <inheritdoc />
+        </member>
+        <member name="T:Fluxer.Net.InstanceConnection">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceConnection.Id">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceConnection.Name">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceConnection.IconUrl">
             <inheritdoc />
         </member>
         <member name="T:Fluxer.Net.InstanceLimits">
@@ -12987,60 +13269,46 @@
         <member name="P:Fluxer.Net.InstanceAppRegistration.CollectDateOfBirth">
             <inheritdoc />
         </member>
-        <member name="T:Fluxer.Net.InstanceBadges">
+        <member name="T:Fluxer.Net.InstanceBadgesJson">
             <summary>
             A page of the instance's community badge catalog.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.InstanceBadges.Version">
+        <member name="P:Fluxer.Net.InstanceBadgesJson.Version">
             <summary>
             The version of the catalog. It changes whenever a badge is created, edited, deleted or moved.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.InstanceBadges.Badges">
+        <member name="P:Fluxer.Net.InstanceBadgesJson.Badges">
             <summary>
             The badges on this page.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.InstanceBadges.Next">
+        <member name="P:Fluxer.Net.InstanceBadgesJson.Next">
             <summary>
             Pass this as <c>after</c> to get the next page, or null on the last page and for a lookup by IDs.
             </summary>
         </member>
-        <member name="T:Fluxer.Net.InstanceBadge">
-            <summary>
-            A community badge, as listed in <see cref="P:Fluxer.Net.PartialGuild.BadgeIds"/>.
-            </summary>
+        <member name="T:Fluxer.Net.InstanceBadgeJson">
+            <inheritdoc />
         </member>
-        <member name="P:Fluxer.Net.InstanceBadge.Id">
-            <summary>
-            The ID of the badge.
-            </summary>
+        <member name="P:Fluxer.Net.InstanceBadgeJson.Id">
+            <inheritdoc />
         </member>
-        <member name="P:Fluxer.Net.InstanceBadge.Name">
-            <summary>
-            The name of the badge.
-            </summary>
+        <member name="P:Fluxer.Net.InstanceBadgeJson.Name">
+            <inheritdoc />
         </member>
-        <member name="P:Fluxer.Net.InstanceBadge.Description">
-            <summary>
-            The text shown under the name when hovering over the badge.
-            </summary>
+        <member name="P:Fluxer.Net.InstanceBadgeJson.Description">
+            <inheritdoc />
         </member>
-        <member name="P:Fluxer.Net.InstanceBadge.AssetUrl">
-            <summary>
-            The URL of the badge image.
-            </summary>
+        <member name="P:Fluxer.Net.InstanceBadgeJson.AssetUrl">
+            <inheritdoc />
         </member>
-        <member name="P:Fluxer.Net.InstanceBadge.Href">
-            <summary>
-            The link the badge opens, if any.
-            </summary>
+        <member name="P:Fluxer.Net.InstanceBadgeJson.Href">
+            <inheritdoc />
         </member>
-        <member name="P:Fluxer.Net.InstanceBadge.Position">
-            <summary>
-            The position of the badge in the catalog.
-            </summary>
+        <member name="P:Fluxer.Net.InstanceBadgeJson.Position">
+            <inheritdoc />
         </member>
         <member name="T:Fluxer.Net.InstanceJson">
             <inheritdoc />
@@ -13099,6 +13367,9 @@
         <member name="P:Fluxer.Net.InstanceEndpointsJson.Media">
             <inheritdoc />
         </member>
+        <member name="P:Fluxer.Net.InstanceEndpointsJson.UploadRelay">
+            <inheritdoc />
+        </member>
         <member name="P:Fluxer.Net.InstanceEndpointsJson.Static">
             <inheritdoc />
         </member>
@@ -13115,6 +13386,9 @@
             <inheritdoc />
         </member>
         <member name="P:Fluxer.Net.InstanceEndpointsJson.WebApp">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceEndpointsJson.Docs">
             <inheritdoc />
         </member>
         <member name="T:Fluxer.Net.InstanceCaptchaJson">
@@ -13138,13 +13412,64 @@
         <member name="P:Fluxer.Net.InstanceFeaturesJson.IsStripeEnabled">
             <inheritdoc />
         </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.IsPremiumEnabled">
+            <inheritdoc />
+        </member>
         <member name="P:Fluxer.Net.InstanceFeaturesJson.IsSelfHosted">
             <inheritdoc />
         </member>
         <member name="P:Fluxer.Net.InstanceFeaturesJson.IsPresignedAttachmentUploads">
             <inheritdoc />
         </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.IsProxyAttachments">
+            <inheritdoc />
+        </member>
         <member name="P:Fluxer.Net.InstanceFeaturesJson.IsEmailsEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.IsPhoneVerificationEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.IsDiscoveryEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.AccountIdentity">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.TagStyle">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.IsDesktopModulesEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.AccountDeletionGracePeriodHours">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.IsIdentifierFirst">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.IsInstanceAccountsEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.IsEmailCodesEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.IsDateOfBirthStepEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.InstanceAccountAvailability">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.InteractionTier">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.GuildJoinGate">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.EmailDeliveryState">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceFeaturesJson.VerificationBasis">
             <inheritdoc />
         </member>
         <member name="T:Fluxer.Net.InstanceGifsJson">
@@ -13195,6 +13520,15 @@
         <member name="P:Fluxer.Net.InstanceCommunityJson.IsDirectMessagesDisabled">
             <inheritdoc />
         </member>
+        <member name="P:Fluxer.Net.InstanceCommunityJson.IsFriendsDisabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceCommunityJson.IsPersonalNotesEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceCommunityJson.IsGuildCreationEnabled">
+            <inheritdoc />
+        </member>
         <member name="T:Fluxer.Net.InstanceServicesJson">
             <inheritdoc />
         </member>
@@ -13205,6 +13539,21 @@
             <inheritdoc />
         </member>
         <member name="P:Fluxer.Net.InstanceServicesJson.IsBlueSkyEnabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceServicesJson.ConnectionProviders">
+            <inheritdoc />
+        </member>
+        <member name="T:Fluxer.Net.InstanceConnectionJson">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceConnectionJson.Id">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceConnectionJson.Name">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.InstanceConnectionJson.IconUrl">
             <inheritdoc />
         </member>
         <member name="T:Fluxer.Net.InstanceLimitsJson">
@@ -17247,7 +17596,7 @@
             Gets the instance's community badge catalog, one page at a time or by badge ID.
             </summary>
             <param name="ids">Up to 100 badge IDs to look up.</param>
-            <param name="after">The <see cref="P:Fluxer.Net.InstanceBadges.Next"/> cursor of the previous page.</param>
+            <param name="after">The <see cref="P:Fluxer.Net.InstanceBadgesJson.Next"/> cursor of the previous page.</param>
             <param name="options">Request options, such as the audit log reason.</param>
             <returns>The badge page, or null when the request fails.</returns>
             <exception cref="T:System.ArgumentOutOfRangeException">More than 100 badge IDs are passed in <paramref name="ids"/>.</exception>
@@ -21970,7 +22319,7 @@
             The channel type, always a private thread.
             </summary>
         </member>
-        <member name="P:Fluxer.Net.Rest.CreatePrivateThreadRequest.Invitable">
+        <member name="P:Fluxer.Net.Rest.CreatePrivateThreadRequest.IsInvitable">
             <summary>
             Whether members who are not thread moderators can add members, on a private thread (null = true)
             </summary>
@@ -22970,7 +23319,7 @@
         <member name="P:Fluxer.Net.FluxerConfig.ApiBaseUrl">
             <summary>
             The base URL of the Fluxer REST API. The {v} placeholder is replaced with <see cref="P:Fluxer.Net.FluxerConfig.Version"/>.
-            Defaults to "https://api.fluxer.app/v{v}".
+            Defaults to "https://fluxer.com/api/v{v}".
             </summary>
         </member>
         <member name="P:Fluxer.Net.FluxerConfig.Version">
@@ -22980,7 +23329,7 @@
         </member>
         <member name="P:Fluxer.Net.FluxerConfig.GatewayUrl">
             <summary>
-            The gateway WebSocket URL. It must use JSON encoding. Defaults to "wss://gateway.fluxer.app/?v=1&amp;encoding=json".
+            The gateway WebSocket URL. It must use JSON encoding. Defaults to "wss://gateway.fluxer.com/?v=1&amp;encoding=json".
             </summary>
         </member>
         <member name="P:Fluxer.Net.FluxerConfig.DiscoverEndpoints">

@@ -17,7 +17,7 @@ public class ForumTagUpdateRequest
     /// The name of the tag, 1 to 50 characters.
     /// </summary>
     [JsonProperty("name")]
-    public string Name { get; set; } = string.Empty;
+    public string Name { get; set; } 
 
     /// <summary>
     /// Whether only moderators can add or remove the tag.

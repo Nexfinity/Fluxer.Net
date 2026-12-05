@@ -3,7 +3,7 @@
 namespace Fluxer.Net;
 
 /// <summary>
-/// A cached guild voice or stage channel.
+/// A cached guild voice channel.
 /// </summary>
 public class SocketVoiceChannel : SocketTextChannel, IVoiceChannel
 {

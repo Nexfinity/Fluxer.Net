@@ -96,6 +96,11 @@ public interface IInstanceEndpoints
     string Media { get; }
 
     /// <summary>
+    /// The base URL of upload relay.
+    /// </summary>
+    string? UploadRelay { get; }
+
+    /// <summary>
     /// The base URL of static assets.
     /// </summary>
     string Static { get; }
@@ -124,6 +129,11 @@ public interface IInstanceEndpoints
     /// The base URL of the web app.
     /// </summary>
     string WebApp { get; }
+
+    /// <summary>
+    /// The URL for the docs.
+    /// </summary>
+    string? Docs { get; }
 }
 /// <summary>
 /// The captcha settings of an instance.
@@ -161,6 +171,11 @@ public interface IInstanceFeatures
     bool IsStripeEnabled { get; }
 
     /// <summary>
+    /// Whether premium is enabled.
+    /// </summary>
+    bool IsPremiumEnabled { get; }
+
+    /// <summary>
     /// Whether the instance is self-hosted.
     /// </summary>
     bool IsSelfHosted { get; }
@@ -171,9 +186,89 @@ public interface IInstanceFeatures
     bool IsPresignedAttachmentUploads { get; }
 
     /// <summary>
+    /// Whether attachments point to a proxy API.
+    /// </summary>
+    bool IsProxyAttachments { get; }
+
+    /// <summary>
     /// Whether the instance sends emails.
     /// </summary>
     bool IsEmailsEnabled { get; }
+
+    /// <summary>
+    /// Whether phone verification is enabled.
+    /// </summary>
+    bool IsPhoneVerificationEnabled { get; }
+
+    /// <summary>
+    /// Whether discovery is enabled.
+    /// </summary>
+    bool IsDiscoveryEnabled { get; }
+
+    /// <summary>
+    ///  Type of accounts enabled either email or username.
+    /// </summary>
+    string AccountIdentity { get; }
+
+    /// <summary>
+    /// Type of discriminator style used for accounts either random or none.
+    /// </summary>
+    string TagStyle { get; }
+
+    /// <summary>
+    /// Whether desktop app loads downloadable modules.
+    /// </summary>
+    bool IsDesktopModulesEnabled { get; }
+
+    /// <summary>
+    /// Hours for deletion request or 0 if permanent.
+    /// </summary>
+    int AccountDeletionGracePeriodHours { get; }
+
+    /// <summary>
+    /// Whether accounts need to identify first.
+    /// </summary>
+    bool IsIdentifierFirst { get; }
+
+    /// <summary>
+    /// Whether users can create accounts without an email.
+    /// </summary>
+    bool IsInstanceAccountsEnabled { get; }
+
+    /// <summary>
+    /// Whether email codes are enabled.
+    /// </summary>
+    bool IsEmailCodesEnabled { get; }
+
+    /// <summary>
+    /// Whether account registration prompts date of birth.
+    /// </summary>
+    bool IsDateOfBirthStepEnabled { get; }
+
+    /// <summary>
+    /// Type of instance account availability.
+    /// </summary>
+    string InstanceAccountAvailability { get; }
+
+    /// <summary>
+    /// Whether the default tier is legacy or enforced.
+    /// </summary>
+    string InteractionTier { get; }
+
+    /// <summary>
+    /// Type of join gate applied for account verification, off, visits_capable or always.
+    /// </summary>
+    string GuildJoinGate { get; }
+
+    /// <summary>
+    /// Type of email delivery sent, on, off_username_mode, off_disabled or off_incomplete,
+    /// </summary>
+    string EmailDeliveryState { get; }
+
+    /// <summary>
+    /// Type of verification used, confirmed_email or local_credential.
+    /// </summary>
+    string VerificationBasis { get; }
 }
 /// <summary>
 /// The GIF provider settings of an instance.
@@ -254,6 +349,21 @@ public interface IInstanceCommunity
     /// Whether direct messages are disabled.
     /// </summary>
     bool IsDirectMessagesDisabled { get; }
+
+    /// <summary>
+    /// Whether friend requests are disabled.
+    /// </summary>
+    bool IsFriendsDisabled { get; }
+
+    /// <summary>
+    /// Whether personal notes is enabled.
+    /// </summary>
+    bool IsPersonalNotesEnabled { get; }
+
+    /// <summary>
+    /// Whether users can create communities.
+    /// </summary>
+    bool IsGuildCreationEnabled { get; }
 }
 /// <summary>
 /// The third-party services an instance has enabled.
@@ -274,6 +384,32 @@ public interface IInstanceServices
     /// Whether the Bluesky service is enabled.
     /// </summary>
     bool IsBlueSkyEnabled { get; }
+
+    /// <summary>
+    /// Custom account connections.
+    /// </summary>
+    IInstanceConnection[] ConnectionProviders { get; }
+}
+
+/// <summary>
+/// Custom account connection.
+/// </summary>
+public interface IInstanceConnection
+{
+    /// <summary>
+    /// Connection id.
+    /// </summary>
+    string Id { get; }
+
+    /// <summary>
+    /// Connection display name.
+    /// </summary>
+    string Name { get; }
+
+    /// <summary>
+    /// Connection icon.
+    /// </summary>
+    string? IconUrl { get; }
 }
 /// <summary>
 /// The limits that apply to users of an instance.

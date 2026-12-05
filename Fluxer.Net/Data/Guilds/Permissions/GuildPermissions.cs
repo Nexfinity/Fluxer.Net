@@ -130,6 +130,9 @@ public class GuildPermissions
     /// <inheritdoc cref="GuildPermission.ManageExpressions" />
     public bool ManageExpressions => RawValue.HasFlag(GuildPermission.ManageExpressions);
 
+    /// <inheritdoc cref="GuildPermission.RequestToSpeak" />
+    public bool RequestToSpeak => RawValue.HasFlag(GuildPermission.RequestToSpeak);
+
     /// <inheritdoc cref="GuildPermission.ManageThreads" />
     public bool ManageThreads => RawValue.HasFlag(GuildPermission.ManageThreads);
 

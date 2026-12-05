@@ -17,7 +17,7 @@ public class GuildMemberListUpdateGatewayData
     /// The list identifier, the same as the channel ID.
     /// </summary>
     [JsonProperty("id")]
-    public string Id { get; set; } = string.Empty;
+    public string Id { get; set; } 
 
     /// <summary>
     /// The channel the list is scoped to.
@@ -59,7 +59,7 @@ public class MemberListGroup
     /// A hoisted role ID, <c>online</c> or <c>offline</c>.
     /// </summary>
     [JsonProperty("id")]
-    public string Id { get; set; } = string.Empty;
+    public string Id { get; set; } 
 
     /// <summary>
     /// The number of members in the group.
@@ -77,7 +77,7 @@ public class MemberListOperation
     /// The kind of operation, always <c>SYNC</c>.
     /// </summary>
     [JsonProperty("op")]
-    public string Op { get; set; } = string.Empty;
+    public string Op { get; set; } 
 
     /// <summary>
     /// The inclusive <c>[start, end]</c> range this operation replaces.
