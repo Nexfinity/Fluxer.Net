@@ -24992,6 +24992,12 @@
             Gets a guild message from <see cref="P:Fluxer.Net.Gateway.GatewayCache.Messages"/>, or null when it isn't cached or its guild or channel is gone.
             </summary>
         </member>
+        <member name="M:Fluxer.Net.Gateway.FluxerGatewayClient.CachedMessage(System.UInt64,System.UInt64)">
+            <summary>
+            References a message for an event without waiting on the message cache. The cached message is handed over
+            when the cache answers at once, and is otherwise read, then downloaded, when the handler asks for it.
+            </summary>
+        </member>
         <member name="M:Fluxer.Net.Gateway.FluxerGatewayClient.ConnectAsync(Fluxer.Net.FluxerGatewayConfig)">
             <summary>
             Establishes a WebSocket connection to the Fluxer gateway and sends the IDENTIFY packet.

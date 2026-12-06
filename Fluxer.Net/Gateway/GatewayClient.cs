@@ -259,6 +259,24 @@ public partial class FluxerGatewayClient : IDisposable
     public async ValueTask<SocketMessage?> GetCachedMessageAsync(ulong messageId)
         => ToSocketMessage(await Cache.Messages.GetAsync(messageId));
 
+    /// <summary>
+    /// References a message for an event without waiting on the message cache. The cached message is handed over
+    /// when the cache answers at once, and is otherwise read, then downloaded, when the handler asks for it.
+    /// </summary>
+    private Cacheable<Message> CachedMessage(ulong channelId, ulong messageId)
+    {
+        ValueTask<SocketMessage?> lookup = GetCachedMessageAsync(messageId);
+        if (lookup.IsCompletedSuccessfully)
+        {
+            return new Cacheable<Message>(messageId, lookup.Result,
+                async () => await _client.Rest.GetMessageAsync(channelId, messageId));
+        }
+
+        Task<SocketMessage?> pending = lookup.AsTask();
+        return new Cacheable<Message>(messageId, null,
+            async () => (Message?)await pending ?? await _client.Rest.GetMessageAsync(channelId, messageId));
+    }
+
     private SocketMessage? ToSocketMessage(MessageGatewayData? data)
     {
         if (data?.GuildId is not ulong guildId || !Guilds.TryGetValue(guildId, out SocketGuild guild)
@@ -2454,12 +2472,11 @@ public partial class FluxerGatewayClient : IDisposable
                             if (!Channels.TryGetValue(data.ChannelId, out Channel channel))
                                 return;
 
-                            SocketGuildMember member = guild.AddOrUpdateMember(data.Member);
+                            SocketGuildMember? member = data.Member == null
+                                ? guild.Members.GetValueOrDefault(data.UserId)
+                                : guild.AddOrUpdateMember(data.Member);
 
-                            MessageReactionAdded?.Invoke(channel, new Cacheable<Message>(data.MessageId, await GetCachedMessageAsync(data.MessageId), async () =>
-                            {
-                                return await _client.Rest.GetMessageAsync(data.ChannelId, data.MessageId);
-                            }), SocketReaction.Create(_client, data, member));
+                            MessageReactionAdded?.Invoke(channel, CachedMessage(data.ChannelId, data.MessageId), SocketReaction.Create(_client, data, member));
                         }
                         else
                         {
@@ -2500,10 +2517,7 @@ public partial class FluxerGatewayClient : IDisposable
                             return;
 
                         SocketReaction[] reactions = data.Reactions.Select(x => SocketReaction.Create(_client, ToReactionData(data, x), x.Member == null ? null : guild.AddOrUpdateMember(x.Member))).ToArray();
-                        MessageReactionsAdded?.Invoke(channel, new Cacheable<Message>(data.MessageId, await GetCachedMessageAsync(data.MessageId), async () =>
-                        {
-                            return await _client.Rest.GetMessageAsync(data.ChannelId, data.MessageId);
-                        }), reactions);
+                        MessageReactionsAdded?.Invoke(channel, CachedMessage(data.ChannelId, data.MessageId), reactions);
                     }
                     else
                     {
@@ -2536,12 +2550,11 @@ public partial class FluxerGatewayClient : IDisposable
                             if (!Channels.TryGetValue(data.ChannelId, out Channel channel))
                                 return;
 
-                            SocketGuildMember member = guild.AddOrUpdateMember(data.Member);
+                            SocketGuildMember? member = data.Member == null
+                                ? guild.Members.GetValueOrDefault(data.UserId)
+                                : guild.AddOrUpdateMember(data.Member);
 
-                            MessageReactionRemoved?.Invoke(channel, new Cacheable<Message>(data.MessageId, await GetCachedMessageAsync(data.MessageId), async () =>
-                            {
-                                return await _client.Rest.GetMessageAsync(data.ChannelId, data.MessageId);
-                            }), SocketReaction.Create(_client, data, member));
+                            MessageReactionRemoved?.Invoke(channel, CachedMessage(data.ChannelId, data.MessageId), SocketReaction.Create(_client, data, member));
                         }
                         else
                         {
@@ -2577,10 +2590,7 @@ public partial class FluxerGatewayClient : IDisposable
                             if (!Channels.TryGetValue(data.ChannelId, out Channel channel))
                                 return;
 
-                            MessageReactionRemoveAll?.Invoke(channel, new Cacheable<Message>(data.MessageId, await GetCachedMessageAsync(data.MessageId), async () =>
-                            {
-                                return await _client.Rest.GetMessageAsync(data.ChannelId, data.MessageId);
-                            }));
+                            MessageReactionRemoveAll?.Invoke(channel, CachedMessage(data.ChannelId, data.MessageId));
                         }
                         else
                         {
@@ -2616,10 +2626,7 @@ public partial class FluxerGatewayClient : IDisposable
                             if (!Channels.TryGetValue(data.ChannelId, out Channel channel))
                                 return;
 
-                            MessageReactionRemovedEmoji?.Invoke(channel, new Cacheable<Message>(data.MessageId, await GetCachedMessageAsync(data.MessageId), async () =>
-                            {
-                                return await _client.Rest.GetMessageAsync(data.ChannelId, data.MessageId);
-                            }), GuildEmoji.Create(_client, data.Emoji));
+                            MessageReactionRemovedEmoji?.Invoke(channel, CachedMessage(data.ChannelId, data.MessageId), GuildEmoji.Create(_client, data.Emoji));
                         }
                         else
                         {
