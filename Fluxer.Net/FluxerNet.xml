@@ -24992,12 +24992,6 @@
             Gets a guild message from <see cref="P:Fluxer.Net.Gateway.GatewayCache.Messages"/>, or null when it isn't cached or its guild or channel is gone.
             </summary>
         </member>
-        <member name="M:Fluxer.Net.Gateway.FluxerGatewayClient.CachedMessage(System.UInt64,System.UInt64)">
-            <summary>
-            References a message for an event without waiting on the message cache. The cached message is handed over
-            when the cache answers at once, and is otherwise read, then downloaded, when the handler asks for it.
-            </summary>
-        </member>
         <member name="M:Fluxer.Net.Gateway.FluxerGatewayClient.ConnectAsync(Fluxer.Net.FluxerGatewayConfig)">
             <summary>
             Establishes a WebSocket connection to the Fluxer gateway and sends the IDENTIFY packet.
@@ -27096,123 +27090,6 @@
             The OAuth user information endpoint of the main instance.
             </summary>
         </member>
-        <member name="T:Fluxer.Net.OAuth.FluxerOAuthExtensions">
-            <summary>
-            Extension methods that register Fluxer clients and Fluxer sign-in with ASP.NET Core.
-            </summary>
-        </member>
-        <member name="M:Fluxer.Net.OAuth.FluxerOAuthExtensions.AddFluxerClient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,Fluxer.Net.FluxerConfig)">
-            <summary>
-            Registers a <see cref="T:Fluxer.Net.FluxerClient"/> as a singleton in the service collection.
-            </summary>
-            <param name="services">The service collection.</param>
-            <param name="token">The token of the client.</param>
-            <param name="config">The settings to use. Defaults are used when null.</param>
-            <returns>The service collection.</returns>
-        </member>
-        <member name="M:Fluxer.Net.OAuth.FluxerOAuthExtensions.AddFluxerOAuth(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.UInt64,System.String,Fluxer.Net.FluxerConfig)">
-            <summary>
-            Registers a <see cref="T:Fluxer.Net.OAuth.FluxerOAuthClient"/> as a singleton in the service collection.
-            </summary>
-            <param name="services">The service collection.</param>
-            <param name="clientId">The client id of the OAuth app.</param>
-            <param name="clientSecret">The client secret of the OAuth app.</param>
-            <param name="config">The settings to use. Defaults are used when null.</param>
-            <returns>The service collection.</returns>
-        </member>
-        <member name="M:Fluxer.Net.OAuth.FluxerOAuthExtensions.GetFluxerClaims(System.Security.Claims.ClaimsPrincipal,Fluxer.Net.FluxerBaseClient)">
-            <summary>
-            Reads the Fluxer user from the claims of a signed-in principal.
-            </summary>
-            <param name="principal">The signed-in user.</param>
-            <param name="client">The client the user is read with.</param>
-            <returns>The Fluxer user.</returns>
-        </member>
-        <member name="M:Fluxer.Net.OAuth.FluxerOAuthExtensions.AddFluxer(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.Action{Fluxer.Net.OAuth.FluxerOAuthOptions})">
-            <summary>
-            Adds Fluxer sign-in under the default scheme name.
-            </summary>
-            <param name="builder">The authentication builder.</param>
-            <param name="configuration">Configures the sign-in options.</param>
-            <returns>The authentication builder.</returns>
-        </member>
-        <member name="M:Fluxer.Net.OAuth.FluxerOAuthExtensions.AddFluxer(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.String,System.Action{Fluxer.Net.OAuth.FluxerOAuthOptions})">
-            <summary>
-            Adds Fluxer sign-in under the given scheme name.
-            </summary>
-            <param name="builder">The authentication builder.</param>
-            <param name="scheme">The authentication scheme name.</param>
-            <param name="configuration">Configures the sign-in options.</param>
-            <returns>The authentication builder.</returns>
-        </member>
-        <member name="M:Fluxer.Net.OAuth.FluxerOAuthExtensions.AddFluxer(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.String,System.String,System.Action{Fluxer.Net.OAuth.FluxerOAuthOptions})">
-            <summary>
-            Adds Fluxer sign-in under the given scheme name and display caption.
-            </summary>
-            <param name="builder">The authentication builder.</param>
-            <param name="scheme">The authentication scheme name.</param>
-            <param name="caption">The display name of the sign-in.</param>
-            <param name="configuration">Configures the sign-in options.</param>
-            <returns>The authentication builder.</returns>
-        </member>
-        <member name="T:Fluxer.Net.OAuth.FluxerOAuthHandler">
-            <summary>
-            The ASP.NET Core OAuth handler that signs users in with Fluxer.
-            </summary>
-        </member>
-        <member name="M:Fluxer.Net.OAuth.FluxerOAuthHandler.#ctor(Microsoft.Extensions.Options.IOptionsMonitor{Fluxer.Net.OAuth.FluxerOAuthOptions},Microsoft.Extensions.Logging.ILoggerFactory,System.Text.Encodings.Web.UrlEncoder,Microsoft.AspNetCore.Authentication.ISystemClock)">
-            <summary>
-            Creates the OAuth handler for Fluxer sign-in.
-            </summary>
-            <param name="options">The sign-in options.</param>
-            <param name="logger">The logger factory.</param>
-            <param name="encoder">The URL encoder.</param>
-            <param name="clock">The system clock.</param>
-        </member>
-        <member name="M:Fluxer.Net.OAuth.FluxerOAuthHandler.BuildChallengeUrl(Microsoft.AspNetCore.Authentication.AuthenticationProperties,System.String)">
-            <inheritdoc />
-        </member>
-        <member name="M:Fluxer.Net.OAuth.FluxerOAuthHandler.CreateTicketAsync(System.Security.Claims.ClaimsIdentity,Microsoft.AspNetCore.Authentication.AuthenticationProperties,Microsoft.AspNetCore.Authentication.OAuth.OAuthTokenResponse)">
-            <inheritdoc />
-        </member>
-        <member name="T:Fluxer.Net.OAuth.FluxerOAuthOptions">
-            <summary>
-            The options of the Fluxer sign-in handler.
-            </summary>
-        </member>
-        <member name="M:Fluxer.Net.OAuth.FluxerOAuthOptions.#ctor">
-            <summary>
-            Creates options that use the main Fluxer instance, map the user's claims and request the identify scope.
-            </summary>
-        </member>
-        <member name="P:Fluxer.Net.OAuth.FluxerOAuthOptions.Prompt">
-            <summary>
-            The prompt value sent with the authorization request. Not sent when null or empty.
-            </summary>
-        </member>
-        <member name="M:Fluxer.Net.OAuth.FluxerOAuthOptions.UseInstance(System.String)">
-            <summary>
-            Points the sign in at an instance's API, such as <c>https://api.example.org</c> or
-            <c>https://api.example.org/v1</c>.
-            </summary>
-            <param name="apiUrl">The instance's public API URL.</param>
-            <returns>These options.</returns>
-        </member>
-        <member name="P:Fluxer.Net.OAuth.FluxerOAuthOptions.EmailScope">
-            <summary>
-            Whether to request the email scope.
-            </summary>
-        </member>
-        <member name="P:Fluxer.Net.OAuth.FluxerOAuthOptions.GuildsScope">
-            <summary>
-            Whether to request the guilds scope.
-            </summary>
-        </member>
-        <member name="P:Fluxer.Net.OAuth.FluxerOAuthOptions.ConnectionsScope">
-            <summary>
-            Whether to request the connections scope.
-            </summary>
-        </member>
         <member name="T:Fluxer.Net.RateLimiting.BucketId">
             <summary>
             The rate limit bucket a request is counted against. A route is keyed by its method and its path with every id
@@ -28520,6 +28397,50 @@
             <inheritdoc cref="M:Fluxer.Net.UserHelpers.CreateGroupChannelAsync(Fluxer.Net.CurrentUser,System.Collections.Generic.HashSet{System.UInt64},Fluxer.Net.Rest.RequestOptions)" />
         </member>
         <member name="M:Fluxer.Net.UserHelpers.CreateGroupChannelAsync(Fluxer.Net.CurrentUser,System.Collections.Generic.HashSet{System.UInt64},Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Create a <see cref="T:Fluxer.Net.GroupChannel"/>.
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.UserHelpers.GetProfileAsync(Fluxer.Net.User,System.Nullable{System.UInt64},System.Boolean,System.Boolean,Fluxer.Net.Rest.RequestOptions)">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.GetUserProfileAsync(System.UInt64,System.Nullable{System.UInt64},System.Boolean,System.Boolean,Fluxer.Net.Rest.RequestOptions)" />
+        </member>
+        <member name="T:Fluxer.Net.WebhookHelpers">
+            <summary>
+            Http methods for <see cref="T:Fluxer.Net.Webhook"/> class. 
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.WebhookHelpers.GetUrl(Fluxer.Net.Webhook)">
+            <summary>
+            The webhook's execute URL, or null when the webhook has no token.
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.WebhookHelpers.DeleteAsync(Fluxer.Net.Webhook,Fluxer.Net.Rest.RequestOptions)">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.DeleteWebhookWithTokenAsync(System.UInt64,System.String,Fluxer.Net.Rest.RequestOptions)" />
+        </member>
+        <member name="M:Fluxer.Net.WebhookHelpers.ModifyAsync(Fluxer.Net.Webhook,Fluxer.Net.WebhookJson,Fluxer.Net.Rest.RequestOptions)">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.UpdateWebhookWithTokenAsync``1(System.UInt64,System.String,``0,Fluxer.Net.Rest.RequestOptions)" />
+        </member>
+        <member name="M:Fluxer.Net.WebhookHelpers.SendMessageAsync(Fluxer.Net.Webhook,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},System.String,System.String,Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Nullable{System.Boolean},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions)">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.ExecuteWebhookAsync(System.UInt64,System.String,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},System.String,System.String,Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Nullable{System.Boolean},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64},System.String,System.Collections.Generic.List{System.UInt64})" />
+        </member>
+        <member name="M:Fluxer.Net.WebhookHelpers.SendMessageWaitAsync(Fluxer.Net.Webhook,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},System.String,System.String,Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Nullable{System.Boolean},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions)">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.ExecuteWebhookWaitAsync(System.UInt64,System.String,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},System.String,System.String,Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Nullable{System.Boolean},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64},System.String,System.Collections.Generic.List{System.UInt64})" />
+        </member>
+        <member name="M:Fluxer.Net.WebhookHelpers.DeleteMessageAsync(Fluxer.Net.Webhook,Fluxer.Net.Message,Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64})">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.DeleteWebhookMessageAsync(System.UInt64,System.String,System.UInt64,Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64})" />
+        </member>
+        <member name="M:Fluxer.Net.WebhookHelpers.DeleteMessageAsync(Fluxer.Net.Webhook,System.UInt64,Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64})">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.DeleteWebhookMessageAsync(System.UInt64,System.String,System.UInt64,Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64})" />
+        </member>
+        <member name="M:Fluxer.Net.WebhookHelpers.EditMessageAsync(Fluxer.Net.Webhook,System.UInt64,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions)">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.EditWebhookMessageAsync(System.UInt64,System.String,System.UInt64,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64})" />
+        </member>
+        <member name="M:Fluxer.Net.WebhookHelpers.EditMessageAsync(Fluxer.Net.Webhook,Fluxer.Net.Message,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions)">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.EditWebhookMessageAsync(System.UInt64,System.String,System.UInt64,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64})" />
+        </member>
+    </members>
+</doc>
+r.Net.UserHelpers.CreateGroupChannelAsync(Fluxer.Net.CurrentUser,System.Collections.Generic.HashSet{System.UInt64},Fluxer.Net.Rest.RequestOptions)">
             <summary>
             Create a <see cref="T:Fluxer.Net.GroupChannel"/>.
             </summary>

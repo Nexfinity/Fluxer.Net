@@ -259,10 +259,6 @@ public partial class FluxerGatewayClient : IDisposable
     public async ValueTask<SocketMessage?> GetCachedMessageAsync(ulong messageId)
         => ToSocketMessage(await Cache.Messages.GetAsync(messageId));
 
-    /// <summary>
-    /// References a message for an event without waiting on the message cache. The cached message is handed over
-    /// when the cache answers at once, and is otherwise read, then downloaded, when the handler asks for it.
-    /// </summary>
     private Cacheable<Message> CachedMessage(ulong channelId, ulong messageId)
     {
         ValueTask<SocketMessage?> lookup = GetCachedMessageAsync(messageId);
