@@ -26,9 +26,9 @@ public class HelperTests
 
         Assert.Multiple(() =>
         {
-            Assert.That(message.GetJumpUrl(10), Is.EqualTo("https://web.fluxer.app/channels/10/20/30"));
-            Assert.That(message.GetJumpUrl(null), Is.EqualTo("https://web.fluxer.app/channels/@me/20/30"));
-            Assert.That(Member(client).GetProfileUrl(), Is.EqualTo("https://web.fluxer.app/users/5"));
+            Assert.That(message.GetJumpUrl(10), Is.EqualTo("https://fluxer.com/channels/10/20/30"));
+            Assert.That(message.GetJumpUrl(null), Is.EqualTo("https://fluxer.com/channels/@me/20/30"));
+            Assert.That(Member(client).GetProfileUrl(), Is.EqualTo("https://fluxer.com/users/5"));
         });
     }
 
@@ -131,7 +131,7 @@ public class HelperTests
         Webhook withToken = Webhook.Create(client, JsonConvert.DeserializeObject<WebhookJson>("{\"id\":\"3\",\"token\":\"abc\"}", FluxerClient._restSerializer)!);
         Webhook withoutToken = Webhook.Create(client, JsonConvert.DeserializeObject<WebhookJson>("{\"id\":\"3\"}", FluxerClient._restSerializer)!);
 
-        Assert.That(withToken.GetUrl(), Is.EqualTo("https://api.fluxer.app/v1/webhooks/3/abc"));
+        Assert.That(withToken.GetUrl(), Is.EqualTo("https://fluxer.com/api/v1/webhooks/3/abc"));
         Assert.That(withoutToken.GetUrl(), Is.Null);
     }
 }

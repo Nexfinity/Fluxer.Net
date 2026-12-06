@@ -145,6 +145,44 @@ public class CacheTests
     }
 
     [Test]
+    public async Task AReactionDoesNotWaitForASlowMessageStore()
+    {
+        FluxerClient client = Create(c => c.Gateway.Cache = new GatewayCache(new FluxerCacheConfig { MessageStore = new SlowStore<ulong, MessageGatewayData>() }));
+        TaskCompletionSource<Cacheable<Message>> reacted = new();
+        client.Gateway.MessageReactionAdded += (_, cached, _) => reacted.TrySetResult(cached);
+
+        client.Gateway.GatewayMessageHandler(Dispatch("MESSAGE_CREATE", MessageData(20, "react to me")));
+        client.Gateway.GatewayMessageHandler(Dispatch("MESSAGE_REACTION_ADD",
+            "{\"channel_id\":\"3\",\"message_id\":\"20\",\"guild_id\":\"10\",\"user_id\":\"5\",\"emoji\":{\"name\":\"👍\"}," +
+            "\"member\":{\"guild_id\":\"10\",\"user\":{\"id\":\"5\",\"username\":\"u\"},\"roles\":[],\"joined_at\":\"2025-01-01T00:00:00Z\"}}"));
+
+        Task finished = await Task.WhenAny(reacted.Task, Task.Delay(5000));
+        Assert.That(finished, Is.SameAs(reacted.Task));
+        Cacheable<Message> cached = reacted.Task.Result;
+        Assert.That(cached.Value, Is.Null);
+        Assert.That((await cached.GetOrDownloadAsync())?.Content, Is.EqualTo("react to me"));
+        Assert.That((await cached.GetOrDownloadAsync())?.Content, Is.EqualTo("react to me"));
+    }
+
+    [Test]
+    public void AReactionRemovalWithoutAMemberStillRaisesTheEvent()
+    {
+        FluxerClient client = Create();
+        SocketReaction? removed = null;
+        client.Gateway.MessageReactionRemoved += (_, _, reaction) => removed = reaction;
+
+        client.Gateway.GatewayMessageHandler(Dispatch("MESSAGE_REACTION_REMOVE",
+            "{\"channel_id\":\"3\",\"message_id\":\"20\",\"guild_id\":\"10\",\"user_id\":\"77\",\"emoji\":{\"name\":\"👍\"}}"));
+
+        Assert.That(removed, Is.Not.Null);
+        Assert.Multiple(() =>
+        {
+            Assert.That(removed!.UserId, Is.EqualTo(77));
+            Assert.That(removed.Member, Is.Null);
+        });
+    }
+
+    [Test]
     public void PinChangeComesWithThePreviousPinTime()
     {
         FluxerClient client = Create();
