@@ -42,4 +42,10 @@ internal class GuildGatewayData
 
     [JsonProperty("voice_states")]
     public List<VoiceStateJson>? VoiceStates { get; set; }
+
+    [JsonProperty("stage_instances")]
+    public List<StageInstanceJson>? StageInstances { get; set; }
+
+    [JsonProperty("stage_counts")]
+    public List<StageCountsGatewayData>? StageCounts { get; set; }
 }

@@ -58,6 +58,20 @@ public class GuildSubscription
     /// </summary>
     [JsonProperty("thread_member_lists")]
     public IEnumerable<ulong>? ThreadMemberLists { get; set; }
+
+    /// <summary>
+    /// Audience list windows of one stage channel to subscribe to, keyed by channel ID. At most 3 ranges of <c>[start, end]</c> with at most 100 positions each.
+    /// Raises <see cref="FluxerGatewayClient.StageAudienceListUpdated"/>.
+    /// </summary>
+    [JsonProperty("stage_audience")]
+    public IDictionary<ulong, IEnumerable<int[]>>? StageAudience { get; set; }
+
+    /// <summary>
+    /// The stage channels the session watches, at most 2. Replaces the previous list, and an empty list clears it.
+    /// Raises <see cref="FluxerGatewayClient.StageVoiceStatesSynced"/>.
+    /// </summary>
+    [JsonProperty("stage_watch")]
+    public IEnumerable<ulong>? StageWatch { get; set; }
 }
 
 internal class LazyRequestPacket

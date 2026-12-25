@@ -21,6 +21,12 @@ public class VoiceServer : Entity, IVoiceServer
     /// <inheritdoc />
     public string? E2EEKey { get; private set; }
 
+    /// <inheritdoc />
+    public string? Room { get; private set; }
+
+    /// <inheritdoc />
+    public int? Shard { get; private set; }
+
     internal VoiceServer(FluxerBaseClient client) : base(client)
     {
 
@@ -44,5 +50,7 @@ public class VoiceServer : Entity, IVoiceServer
         ChannelId = json.ChannelId;
         GuildId = json.GuildId;
         E2EEKey = json.E2EEKey;
+        Room = json.Room;
+        Shard = json.Shard;
     }
 }

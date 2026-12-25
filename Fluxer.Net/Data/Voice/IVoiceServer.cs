@@ -34,4 +34,14 @@ public interface IVoiceServer
     /// The shared key for end-to-end encryption of the audio, or null when the audio is not encrypted.
     /// </summary>
     string? E2EEKey { get; }
+
+    /// <summary>
+    /// The voice server room the connection is for, or null when it is not sent.
+    /// </summary>
+    string? Room { get; }
+
+    /// <summary>
+    /// The audience room number in a stage channel, or null for the main room.
+    /// </summary>
+    int? Shard { get; }
 }

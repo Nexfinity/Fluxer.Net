@@ -273,6 +273,56 @@ public partial class FluxerGatewayClient : IDisposable
             async () => (Message?)await pending ?? await _client.Rest.GetMessageAsync(channelId, messageId));
     }
 
+    private void ApplyStages(GuildGatewayData data)
+    {
+        foreach (StageInstanceJson instance in data.StageInstances ?? Enumerable.Empty<StageInstanceJson>())
+        {
+            if (GetChannel(instance.ChannelId) is SocketStageChannel stage)
+                stage.StageInstance = StageInstance.Create(_client, instance);
+        }
+
+        foreach (StageCountsGatewayData counts in data.StageCounts ?? Enumerable.Empty<StageCountsGatewayData>())
+        {
+            if (GetChannel(counts.ChannelId) is SocketStageChannel stage)
+                stage.Counts = counts;
+        }
+    }
+
+    internal SocketVoiceState? CacheVoiceState(SocketGuild guild, ulong userId, VoiceStateJson? json)
+    {
+        if (json?.Member != null)
+            guild.AddOrUpdateMember(json.Member);
+        if (!guild.Members.TryGetValue(userId, out SocketGuildMember member))
+            return null;
+
+        string? key = json?.ChannelId == null ? null : json.CacheKey;
+        foreach (KeyValuePair<string, SocketVoiceState> cached in member.VoiceStates)
+        {
+            if (cached.Key == key || cached.Value.ChannelId is not { } cachedChannelId || GetChannel(cachedChannelId) is not SocketStageChannel stage)
+                continue;
+
+            member.VoiceStates.TryRemove(cached.Key, out _);
+            stage.VoiceStates.TryRemove(cached.Key, out _);
+        }
+
+        if (key == null)
+            return null;
+
+        if (member.VoiceStates.TryGetValue(key, out SocketVoiceState previous) && previous.ChannelId is { } previousChannelId
+            && previousChannelId != json.ChannelId && GetChannel(previousChannelId) is SocketVoiceChannel previousChannel)
+            previousChannel.VoiceStates.TryRemove(key, out _);
+
+        json.GuildId ??= guild.Id;
+        Channel? channel = GetChannel(json.ChannelId.Value);
+        SocketVoiceState state = SocketVoiceState.Create(_client, json, channel);
+        if (member.VoiceStates.TryGetValue(key, out SocketVoiceState replaced) && replaced.ChannelId == json.ChannelId)
+            state.ConnectedOrder = replaced.ConnectedOrder;
+        member.VoiceStates[key] = state;
+        if (channel is SocketVoiceChannel voiceChannel)
+            voiceChannel.VoiceStates[key] = state;
+        return state;
+    }
+
     private SocketMessage? ToSocketMessage(MessageGatewayData? data)
     {
         if (data?.GuildId is not ulong guildId || !Guilds.TryGetValue(guildId, out SocketGuild guild)
@@ -1028,6 +1078,7 @@ public partial class FluxerGatewayClient : IDisposable
                                     }
                                 }
 
+                                ApplyStages(g);
 
                                 Guilds.TryAdd(g.Id, guild);
                                 if (guild.IsAvailable)
@@ -1342,6 +1393,7 @@ public partial class FluxerGatewayClient : IDisposable
                                 Channel.VoiceStates.TryAdd(v.CacheKey, state);
                             }
                         }
+                        ApplyStages(data);
                         if (guild.CurrentMember.JoinedAt > DateTime.UtcNow.AddMinutes(-1))
                             GuildJoined?.Invoke(guild);
 
@@ -1438,6 +1490,7 @@ public partial class FluxerGatewayClient : IDisposable
                                 Channel.VoiceStates.TryAdd(v.CacheKey, state);
                             }
                         }
+                        ApplyStages(data);
                     }
                     else
                         _logger.Warning("GUILD_SYNC event received but data could not be cast to GuildGatewayData");
@@ -2807,6 +2860,124 @@ public partial class FluxerGatewayClient : IDisposable
                         VoiceServerUpdated?.Invoke(VoiceServer.Create(_client, data));
                     else
                         _logger.Warning("VOICE_SERVER_UPDATE event received but data could not be cast to VoiceServerUpdateGatewayData");
+                }
+                return;
+            case "VOICE_JOIN_QUEUED":
+                {
+                    VoiceJoinQueuedGatewayData? data = p.Data.ToObject<VoiceJoinQueuedGatewayData>(FluxerClient._gatewaySerializer);
+                    if (data != null)
+                        VoiceJoinQueued?.Invoke(data);
+                    else
+                        _logger.Warning("VOICE_JOIN_QUEUED event received but data could not be cast to VoiceJoinQueuedGatewayData");
+                }
+                return;
+            case "STAGE_INSTANCE_CREATE":
+                {
+                    StageInstanceJson? data = p.Data.ToObject<StageInstanceJson>(FluxerClient._gatewaySerializer);
+                    if (data != null)
+                    {
+                        StageInstance instance = StageInstance.Create(_client, data);
+                        if (GetChannel(data.ChannelId) is SocketStageChannel stage)
+                            stage.StageInstance = instance;
+
+                        StageInstanceCreated?.Invoke(instance);
+                    }
+                    else
+                        _logger.Warning("STAGE_INSTANCE_CREATE event received but data could not be cast to StageInstanceJson");
+                }
+                return;
+            case "STAGE_INSTANCE_UPDATE":
+                {
+                    StageInstanceJson? data = p.Data.ToObject<StageInstanceJson>(FluxerClient._gatewaySerializer);
+                    if (data != null)
+                    {
+                        StageInstance? before = null;
+                        StageInstance instance = StageInstance.Create(_client, data);
+                        if (GetChannel(data.ChannelId) is SocketStageChannel stage)
+                        {
+                            before = stage.StageInstance?.Snapshot();
+                            stage.StageInstance = instance;
+                        }
+
+                        StageInstanceUpdated?.Invoke(before, instance);
+                    }
+                    else
+                        _logger.Warning("STAGE_INSTANCE_UPDATE event received but data could not be cast to StageInstanceJson");
+                }
+                return;
+            case "STAGE_INSTANCE_DELETE":
+                {
+                    StageInstanceJson? data = p.Data.ToObject<StageInstanceJson>(FluxerClient._gatewaySerializer);
+                    if (data != null)
+                    {
+                        if (GetChannel(data.ChannelId) is SocketStageChannel stage)
+                            stage.StageInstance = null;
+
+                        StageInstanceDeleted?.Invoke(StageInstance.Create(_client, data));
+                    }
+                    else
+                        _logger.Warning("STAGE_INSTANCE_DELETE event received but data could not be cast to StageInstanceJson");
+                }
+                return;
+            case "STAGE_COUNTS_UPDATE":
+                {
+                    StageCountsGatewayData? data = p.Data.ToObject<StageCountsGatewayData>(FluxerClient._gatewaySerializer);
+                    if (data != null)
+                    {
+                        if (GetChannel(data.ChannelId) is SocketStageChannel stage)
+                            stage.Counts = data;
+
+                        StageCountsUpdated?.Invoke(data);
+                    }
+                    else
+                        _logger.Warning("STAGE_COUNTS_UPDATE event received but data could not be cast to StageCountsGatewayData");
+                }
+                return;
+            case "STAGE_VOICE_STATES_SYNC":
+                {
+                    StageVoiceStatesSyncGatewayData? data = p.Data.ToObject<StageVoiceStatesSyncGatewayData>(FluxerClient._gatewaySerializer);
+                    if (data != null)
+                    {
+                        if (GetChannel(data.ChannelId) is not SocketStageChannel stage || !Guilds.TryGetValue(data.GuildId, out SocketGuild guild))
+                            return;
+
+                        foreach (KeyValuePair<string, SocketVoiceState> cached in stage.VoiceStates)
+                        {
+                            if (cached.Value.UserId == CurrentUser?.Id)
+                                continue;
+
+                            stage.VoiceStates.TryRemove(cached.Key, out _);
+                            if (guild.Members.TryGetValue(cached.Value.UserId, out SocketGuildMember cachedMember))
+                                cachedMember.VoiceStates.TryRemove(cached.Key, out _);
+                        }
+
+                        foreach (VoiceStateGatewayData v in data.VoiceStates)
+                        {
+                            if (v.UserId == CurrentUser?.Id)
+                                continue;
+
+                            v.GuildId ??= data.GuildId;
+                            v.ChannelId ??= data.ChannelId;
+                            SocketVoiceState state = SocketVoiceState.Create(_client, v, stage);
+                            stage.VoiceStates[v.CacheKey] = state;
+                            SocketGuildMember? member = v.Member != null ? guild.AddOrUpdateMember(v.Member) : guild.Members.GetValueOrDefault(v.UserId);
+                            if (member != null)
+                                member.VoiceStates[v.CacheKey] = state;
+                        }
+
+                        StageVoiceStatesSynced?.Invoke(stage);
+                    }
+                    else
+                        _logger.Warning("STAGE_VOICE_STATES_SYNC event received but data could not be cast to StageVoiceStatesSyncGatewayData");
+                }
+                return;
+            case "STAGE_AUDIENCE_LIST_UPDATE":
+                {
+                    StageAudienceListUpdateGatewayData? data = p.Data.ToObject<StageAudienceListUpdateGatewayData>(FluxerClient._gatewaySerializer);
+                    if (data != null)
+                        StageAudienceListUpdated?.Invoke(data);
+                    else
+                        _logger.Warning("STAGE_AUDIENCE_LIST_UPDATE event received but data could not be cast to StageAudienceListUpdateGatewayData");
                 }
                 return;
             // Entrance sound
@@ -4233,6 +4404,82 @@ public partial class FluxerGatewayClient : IDisposable
     /// Occurs when voice server information is updated (used for establishing voice connections).
     /// </summary>
     public GatewayEvent<VoiceServer> VoiceServerUpdated { get => Event<GatewayEvent<VoiceServer>>(); set => Keep(value); }
+
+    /// <summary>
+    /// Delegate for VOICE_JOIN_QUEUED events when a join to a busy stage has to be sent again.
+    /// </summary>
+    public delegate void VoiceJoinQueuedEvent(VoiceJoinQueuedGatewayData data);
+
+    /// <summary>
+    /// Occurs when a join to a busy stage channel was not admitted yet and has to be sent again later.
+    /// </summary>
+    public GatewayEvent<VoiceJoinQueuedGatewayData> VoiceJoinQueued { get => Event<GatewayEvent<VoiceJoinQueuedGatewayData>>(); set => Keep(value); }
+
+    // ============================================================================
+    // Stage Events
+    // ============================================================================
+
+    /// <summary>
+    /// Delegate for STAGE_INSTANCE_CREATE events when a stage goes live.
+    /// </summary>
+    public delegate void StageInstanceCreatedEvent(StageInstance instance);
+
+    /// <summary>
+    /// Occurs when a stage goes live.
+    /// </summary>
+    public GatewayEvent<StageInstance> StageInstanceCreated { get => Event<GatewayEvent<StageInstance>>(); set => Keep(value); }
+
+    /// <summary>
+    /// Delegate for STAGE_INSTANCE_UPDATE events when a live stage changes.
+    /// </summary>
+    /// <param name="before">The cached stage from before the change, or null when it wasn't cached.</param>
+    /// <param name="after">The stage after the change.</param>
+    public delegate void StageInstanceUpdatedEvent(StageInstance? before, StageInstance after);
+
+    /// <summary>
+    /// Occurs when a live stage changes.
+    /// </summary>
+    public GatewayEvent<StageInstance?, StageInstance> StageInstanceUpdated { get => Event<GatewayEvent<StageInstance?, StageInstance>>(); set => Keep(value); }
+
+    /// <summary>
+    /// Delegate for STAGE_INSTANCE_DELETE events when a stage ends.
+    /// </summary>
+    public delegate void StageInstanceDeletedEvent(StageInstance instance);
+
+    /// <summary>
+    /// Occurs when a stage ends.
+    /// </summary>
+    public GatewayEvent<StageInstance> StageInstanceDeleted { get => Event<GatewayEvent<StageInstance>>(); set => Keep(value); }
+
+    /// <summary>
+    /// Delegate for STAGE_COUNTS_UPDATE events when the counts of a stage channel change.
+    /// </summary>
+    public delegate void StageCountsUpdatedEvent(StageCountsGatewayData counts);
+
+    /// <summary>
+    /// Occurs when the counts of a stage channel change.
+    /// </summary>
+    public GatewayEvent<StageCountsGatewayData> StageCountsUpdated { get => Event<GatewayEvent<StageCountsGatewayData>>(); set => Keep(value); }
+
+    /// <summary>
+    /// Delegate for STAGE_VOICE_STATES_SYNC events when the voice states of a watched stage are replaced.
+    /// </summary>
+    public delegate void StageVoiceStatesSyncedEvent(SocketStageChannel channel);
+
+    /// <summary>
+    /// Occurs when the cached voice states of a stage channel were replaced after starting or stopping to watch it.
+    /// </summary>
+    public GatewayEvent<SocketStageChannel> StageVoiceStatesSynced { get => Event<GatewayEvent<SocketStageChannel>>(); set => Keep(value); }
+
+    /// <summary>
+    /// Delegate for STAGE_AUDIENCE_LIST_UPDATE events when a subscribed audience list changes.
+    /// </summary>
+    public delegate void StageAudienceListUpdatedEvent(StageAudienceListUpdateGatewayData data);
+
+    /// <summary>
+    /// Occurs when a stage audience list the session subscribed to changes.
+    /// </summary>
+    public GatewayEvent<StageAudienceListUpdateGatewayData> StageAudienceListUpdated { get => Event<GatewayEvent<StageAudienceListUpdateGatewayData>>(); set => Keep(value); }
 
     // ============================================================================
     // Guild Ban Events

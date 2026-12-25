@@ -166,6 +166,21 @@ public enum ActionType
     MessageUnpinned = 75,
 
     /// <summary>
+    /// A stage was started.
+    /// </summary>
+    StageInstanceCreated = 83,
+
+    /// <summary>
+    /// A live stage was changed.
+    /// </summary>
+    StageInstanceUpdated = 84,
+
+    /// <summary>
+    /// A stage was ended.
+    /// </summary>
+    StageInstanceDeleted = 85,
+
+    /// <summary>
     /// A sticker was created.
     /// </summary>
     StickerCreated = 90,

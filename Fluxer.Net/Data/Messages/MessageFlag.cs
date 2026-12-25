@@ -50,4 +50,9 @@ public enum MessageFlag : ulong
     /// The message is a voice message.
     /// </summary>
     VoiceMessage = 1UL << 13,
+
+    /// <summary>
+    /// The stage end message is for a stage that ended on its own.
+    /// </summary>
+    StageEndedAutomatically = 1UL << 24,
 }

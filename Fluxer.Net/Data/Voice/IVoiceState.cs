@@ -71,6 +71,11 @@ public interface IVoiceState
     bool IsSuppressed { get; }
 
     /// <summary>
+    /// When the user raised a hand or was invited to speak in a stage channel, or null otherwise.
+    /// </summary>
+    DateTimeOffset? RequestToSpeakTimestamp { get; }
+
+    /// <summary>
     /// The keys of the streams the user is watching.
     /// </summary>
     string[] ViewerStreamKeys { get; }

@@ -181,6 +181,11 @@ public class GuildFeatures
     public bool IsAnnouncementChannelsDisabled { get; private set; }
 
     /// <summary>
+    /// Whether the guild has the STAGE_CHANNELS feature.
+    /// </summary>
+    public bool HasStageChannels { get; private set; }
+
+    /// <summary>
     /// Name of the feature that blocks new invites from being used.
     /// </summary>
     public const string InvitesDisabledFeature = "INVITES_DISABLED";
@@ -308,6 +313,9 @@ public class GuildFeatures
                         break;
                     case "ANNOUNCEMENT_CHANNELS_DISABLED":
                         data.IsAnnouncementChannelsDisabled = true;
+                        break;
+                    case "STAGE_CHANNELS":
+                        data.HasStageChannels = true;
                         break;
                 }
             }

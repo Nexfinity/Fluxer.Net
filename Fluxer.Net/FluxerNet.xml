@@ -3118,6 +3118,21 @@
             A message was unpinned in this guild.
             </summary>
         </member>
+        <member name="F:Fluxer.Net.ActionType.StageInstanceCreated">
+            <summary>
+            A stage was started.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.ActionType.StageInstanceUpdated">
+            <summary>
+            A live stage was changed.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.ActionType.StageInstanceDeleted">
+            <summary>
+            A stage was ended.
+            </summary>
+        </member>
         <member name="F:Fluxer.Net.ActionType.StickerCreated">
             <summary>
             A sticker was created.
@@ -5350,6 +5365,21 @@
         <member name="T:Fluxer.Net.SocketStageChannel">
             <summary>
             A cached guild voice or stage channel.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.SocketStageChannel.StageInstance">
+            <summary>
+            The live stage of the channel, or null when no stage is live.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.SocketStageChannel.Counts">
+            <summary>
+            The latest counts of the stage, or null when none were received.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.SocketStageChannel.IsLive">
+            <summary>
+            Whether a stage is live in the channel.
             </summary>
         </member>
         <member name="T:Fluxer.Net.SocketTextChannel">
@@ -9682,6 +9712,11 @@
             Whether the guild has the ANNOUNCEMENT_CHANNELS_DISABLED feature.
             </summary>
         </member>
+        <member name="P:Fluxer.Net.GuildFeatures.HasStageChannels">
+            <summary>
+            Whether the guild has the STAGE_CHANNELS feature.
+            </summary>
+        </member>
         <member name="F:Fluxer.Net.GuildFeatures.InvitesDisabledFeature">
             <summary>
             Name of the feature that blocks new invites from being used.
@@ -11701,6 +11736,11 @@
             The message is a voice message.
             </summary>
         </member>
+        <member name="F:Fluxer.Net.MessageFlag.StageEndedAutomatically">
+            <summary>
+            The stage end message is for a stage that ended on its own.
+            </summary>
+        </member>
         <member name="T:Fluxer.Net.MessageJson">
             <inheritdoc />
         </member>
@@ -12006,6 +12046,31 @@
         <member name="F:Fluxer.Net.MessageType.ThreadStarterMessage">
             <summary>
             The message that started the thread.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.MessageType.StageStart">
+            <summary>
+            System message indicating a stage started.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.MessageType.StageEnd">
+            <summary>
+            System message indicating a stage ended.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.MessageType.StageSpeaker">
+            <summary>
+            System message indicating a member became a stage speaker.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.MessageType.StageRaiseHand">
+            <summary>
+            System message indicating a member raised a hand in a stage.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.MessageType.StageTopic">
+            <summary>
+            System message indicating the topic of a stage changed.
             </summary>
         </member>
         <member name="F:Fluxer.Net.MessageType.SystemMessage">
@@ -14154,6 +14219,139 @@
         <member name="F:Fluxer.Net.SearchScope.OpenDMsAndAllGuilds">
             <summary>
             The open direct messages and all guilds.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.IStageInstance">
+            <summary>
+            A live event in a stage channel.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IStageInstance.Id">
+            <summary>
+            The id of the stage instance.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IStageInstance.GuildId">
+            <summary>
+            The id of the guild of the stage channel.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IStageInstance.ChannelId">
+            <summary>
+            The id of the stage channel.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IStageInstance.Topic">
+            <summary>
+            The topic of the stage.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IStageInstance.PrivacyLevel">
+            <summary>
+            Who can see and join the stage.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IStageInstance.IsDiscoverableDisabled">
+            <summary>
+            Whether the stage is kept out of discovery.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IStageInstance.GuildScheduledEventId">
+            <summary>
+            The id of the scheduled event of the stage, or null when it has none.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.StageInstance">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstance.Id">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstance.GuildId">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstance.ChannelId">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstance.Topic">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstance.PrivacyLevel">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstance.IsDiscoverableDisabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstance.GuildScheduledEventId">
+            <inheritdoc />
+        </member>
+        <member name="M:Fluxer.Net.StageInstance.Create(Fluxer.Net.FluxerBaseClient,Fluxer.Net.StageInstanceJson)">
+            <summary>
+            Creates a stage instance from JSON.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.StageInstanceJson">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstanceJson.Id">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstanceJson.GuildId">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstanceJson.ChannelId">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstanceJson.Topic">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstanceJson.PrivacyLevel">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstanceJson.IsDiscoverableDisabled">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.StageInstanceJson.GuildScheduledEventId">
+            <inheritdoc />
+        </member>
+        <member name="T:Fluxer.Net.StagePrivacyLevel">
+            <summary>
+            Who can see and join a live stage.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.StagePrivacyLevel.Public">
+            <summary>
+            Anyone can see the stage, a level Fluxer does not support.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.StagePrivacyLevel.GuildOnly">
+            <summary>
+            Only members who can view the channel can see and join the stage.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.StageRole">
+            <summary>
+            What a member can do in a stage channel.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.StageRole.Audience">
+            <summary>
+            The member listens in the audience.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.StageRole.RaisedHand">
+            <summary>
+            The member is in the audience with a raised hand.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.StageRole.Invited">
+            <summary>
+            The member is in the audience and has an open invite to speak.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.StageRole.Speaker">
+            <summary>
+            The member can publish audio and video.
             </summary>
         </member>
         <member name="T:Fluxer.Net.IThreadChannel">
@@ -16963,6 +17161,16 @@
             The shared key for end-to-end encryption of the audio, or null when the audio is not encrypted.
             </summary>
         </member>
+        <member name="P:Fluxer.Net.IVoiceServer.Room">
+            <summary>
+            The voice server room the connection is for, or null when it is not sent.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.IVoiceServer.Shard">
+            <summary>
+            The audience room number in a stage channel, or null for the main room.
+            </summary>
+        </member>
         <member name="T:Fluxer.Net.IVoiceState">
             <summary>
             A user's presence in a voice channel.
@@ -17033,6 +17241,11 @@
             Whether the user is suppressed and cannot speak in voice.
             </summary>
         </member>
+        <member name="P:Fluxer.Net.IVoiceState.RequestToSpeakTimestamp">
+            <summary>
+            When the user raised a hand or was invited to speak in a stage channel, or null otherwise.
+            </summary>
+        </member>
         <member name="P:Fluxer.Net.IVoiceState.ViewerStreamKeys">
             <summary>
             The keys of the streams the user is watching.
@@ -17100,6 +17313,11 @@
             The voice channel of the voice state.
             </summary>
         </member>
+        <member name="P:Fluxer.Net.SocketVoiceState.ConnectedOrder">
+            <summary>
+            A number that grows with each new voice connection, so the newest connection of a member has the highest value.
+            </summary>
+        </member>
         <member name="M:Fluxer.Net.SocketVoiceState.Create(Fluxer.Net.FluxerBaseClient,Fluxer.Net.VoiceStateJson,Fluxer.Net.Channel)">
             <summary>
             Creates a voice state from JSON, with its channel and guild.
@@ -17126,6 +17344,12 @@
         <member name="P:Fluxer.Net.VoiceServer.E2EEKey">
             <inheritdoc />
         </member>
+        <member name="P:Fluxer.Net.VoiceServer.Room">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.VoiceServer.Shard">
+            <inheritdoc />
+        </member>
         <member name="M:Fluxer.Net.VoiceServer.Create(Fluxer.Net.FluxerBaseClient,Fluxer.Net.VoiceServerJson)">
             <summary>
             Creates a voice server from JSON.
@@ -17150,6 +17374,12 @@
             <inheritdoc />
         </member>
         <member name="P:Fluxer.Net.VoiceServerJson.E2EEKey">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.VoiceServerJson.Room">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.VoiceServerJson.Shard">
             <inheritdoc />
         </member>
         <member name="T:Fluxer.Net.VoiceState">
@@ -17193,6 +17423,14 @@
         </member>
         <member name="P:Fluxer.Net.VoiceState.IsSuppressed">
             <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.VoiceState.RequestToSpeakTimestamp">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.VoiceState.StageRole">
+            <summary>
+            The role of the user in a stage channel.
+            </summary>
         </member>
         <member name="P:Fluxer.Net.VoiceState.ViewerStreamKeys">
             <inheritdoc />
@@ -17245,6 +17483,9 @@
             <inheritdoc />
         </member>
         <member name="P:Fluxer.Net.VoiceStateJson.IsSuppressed">
+            <inheritdoc />
+        </member>
+        <member name="P:Fluxer.Net.VoiceStateJson.RequestToSpeakTimestamp">
             <inheritdoc />
         </member>
         <member name="P:Fluxer.Net.VoiceStateJson.ViewerStreamKeys">
@@ -19736,6 +19977,87 @@
             Delete messages for current user.
             </summary>
             <remarks>Only user accounts can call this. A bot token gets <see cref="T:Fluxer.Net.Rest.UserTokenRequiredException"/>.</remarks>
+        </member>
+        <member name="M:Fluxer.Net.Rest.FluxerApiClient.CreateStageInstanceAsync(System.UInt64,System.String,System.Boolean,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Starts a stage in a stage channel.
+            </summary>
+            <remarks>
+            Requires a stage moderator, and <see cref="P:Fluxer.Net.ChannelPermissions.MentionEveryone"/> to send the start notification.
+            </remarks>
+            <param name="channelId">The ID of the stage channel.</param>
+            <param name="topic">The topic of the stage, 1 to 120 characters.</param>
+            <param name="sendStartNotification">Whether the start message mentions everyone who can view the channel.</param>
+            <param name="options">Request options, such as the audit log reason.</param>
+            <returns><see cref="T:Fluxer.Net.StageInstance"/></returns>
+        </member>
+        <member name="M:Fluxer.Net.Rest.FluxerApiClient.GetStageInstanceAsync(System.UInt64,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Gets the live stage of a stage channel.
+            </summary>
+            <remarks>
+            Requires <see cref="P:Fluxer.Net.ChannelPermissions.ViewChannel"/>.
+            </remarks>
+            <returns><see cref="T:Fluxer.Net.StageInstance"/>, or null when the stage is not live.</returns>
+        </member>
+        <member name="M:Fluxer.Net.Rest.FluxerApiClient.ModifyStageInstanceAsync(System.UInt64,System.String,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Changes the topic of a live stage.
+            </summary>
+            <remarks>
+            Requires a stage moderator.
+            </remarks>
+            <param name="channelId">The ID of the stage channel.</param>
+            <param name="topic">The new topic of the stage, 1 to 120 characters.</param>
+            <param name="options">Request options, such as the audit log reason.</param>
+            <returns><see cref="T:Fluxer.Net.StageInstance"/></returns>
+        </member>
+        <member name="M:Fluxer.Net.Rest.FluxerApiClient.DeleteStageInstanceAsync(System.UInt64,System.Boolean,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Ends a live stage.
+            </summary>
+            <remarks>
+            Requires a stage moderator, and <see cref="P:Fluxer.Net.ChannelPermissions.MoveMembers"/> to disconnect everyone.
+            </remarks>
+            <param name="channelId">The ID of the stage channel.</param>
+            <param name="disconnectAll">Whether to also disconnect everyone from the stage.</param>
+            <param name="options">Request options, such as the audit log reason.</param>
+        </member>
+        <member name="M:Fluxer.Net.Rest.FluxerApiClient.GetCurrentUserVoiceStateAsync(System.UInt64,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Gets the current user's voice state in a guild.
+            </summary>
+            <returns><see cref="T:Fluxer.Net.VoiceState"/>, or null when the current user is not in voice in the guild.</returns>
+        </member>
+        <member name="M:Fluxer.Net.Rest.FluxerApiClient.GetUserVoiceStateAsync(System.UInt64,System.UInt64,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Gets a member's voice state in a guild.
+            </summary>
+            <remarks>
+            Requires <see cref="P:Fluxer.Net.ChannelPermissions.ViewChannel"/> and <see cref="P:Fluxer.Net.ChannelPermissions.Connect"/> in the member's channel.
+            </remarks>
+            <returns><see cref="T:Fluxer.Net.VoiceState"/>, or null when the member is not in voice in the guild.</returns>
+        </member>
+        <member name="M:Fluxer.Net.Rest.FluxerApiClient.ModifyCurrentUserVoiceStateAsync(System.UInt64,Fluxer.Net.Rest.UpdateCurrentUserVoiceStateRequest,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Changes the current user's role in a stage channel it is connected to.
+            </summary>
+            <remarks>
+            Raising a hand requires <see cref="P:Fluxer.Net.ChannelPermissions.RequestToSpeak"/> and a live stage.
+            </remarks>
+        </member>
+        <member name="M:Fluxer.Net.Rest.FluxerApiClient.ModifyUserVoiceStateAsync(System.UInt64,System.UInt64,System.UInt64,System.Boolean,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Invites a member to speak in a stage channel, or moves a member to the audience, where a bot becomes a speaker at once.
+            </summary>
+            <remarks>
+            Requires <see cref="P:Fluxer.Net.ChannelPermissions.MuteMembers"/>.
+            </remarks>
+            <param name="guildId">The ID of the guild.</param>
+            <param name="userId">The ID of the member.</param>
+            <param name="channelId">The ID of the stage channel the member is in.</param>
+            <param name="suppress">False to invite the member to speak, true to move the member to the audience.</param>
+            <param name="options">Request options, such as the audit log reason.</param>
         </member>
         <member name="M:Fluxer.Net.Rest.FluxerApiClient.GetWebhookAsync(System.UInt64,Fluxer.Net.Rest.RequestOptions)">
             <summary>
@@ -22269,6 +22591,71 @@
             The guild where the violation happened.
             </summary>
         </member>
+        <member name="T:Fluxer.Net.Rest.CreateStageInstanceRequest">
+            <summary>
+            Starts a stage in a stage channel.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Rest.CreateStageInstanceRequest.ChannelId">
+            <summary>
+            The ID of the stage channel.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Rest.CreateStageInstanceRequest.Topic">
+            <summary>
+            The topic of the stage, 1 to 120 characters.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Rest.CreateStageInstanceRequest.SendStartNotification">
+            <summary>
+            Whether the start message mentions everyone who can view the channel.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.Rest.UpdateCurrentUserVoiceStateRequest">
+            <summary>
+            Changes the current user's role in a stage channel.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Rest.UpdateCurrentUserVoiceStateRequest.ChannelId">
+            <summary>
+            The ID of the stage channel the current user is in.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Rest.UpdateCurrentUserVoiceStateRequest.Suppress">
+            <summary>
+            True to move to the audience, false to become a speaker.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Rest.UpdateCurrentUserVoiceStateRequest.RequestToSpeakTimestamp">
+            <summary>
+            A time to raise a hand, or null to lower it or accept an invite.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.Rest.UpdateStageInstanceRequest">
+            <summary>
+            Changes a live stage.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Rest.UpdateStageInstanceRequest.Topic">
+            <summary>
+            The new topic of the stage, 1 to 120 characters.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.Rest.UpdateUserVoiceStateRequest">
+            <summary>
+            Changes a member's role in a stage channel.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Rest.UpdateUserVoiceStateRequest.ChannelId">
+            <summary>
+            The ID of the stage channel the member is in.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Rest.UpdateUserVoiceStateRequest.Suppress">
+            <summary>
+            False to invite the member to speak, true to move the member to the audience.
+            </summary>
+        </member>
         <member name="T:Fluxer.Net.Rest.SudoVerificationRequest">
             <summary>
             Sudo verification for actions Fluxer guards on user accounts.
@@ -24575,6 +24962,146 @@
             <param name="mobile">Whether the session is on a mobile client.</param>
             <param name="custom">The custom status, or null for none.</param>
         </member>
+        <member name="T:Fluxer.Net.Gateway.StageCountsGatewayData">
+            <summary>
+            The counts of a stage channel.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageCountsGatewayData.GuildId">
+            <summary>
+            The guild the stage belongs to, or null when the counts came with the guild.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageCountsGatewayData.ChannelId">
+            <summary>
+            The stage channel.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageCountsGatewayData.ListenerCount">
+            <summary>
+            Members in the audience.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageCountsGatewayData.SpeakerCount">
+            <summary>
+            Speakers on the stage.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageCountsGatewayData.RequestCount">
+            <summary>
+            Audience members with a raised hand.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageCountsGatewayData.IsVideoEnabled">
+            <summary>
+            Whether speakers can share video.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.Gateway.VoiceJoinQueuedGatewayData">
+            <summary>
+            A join to a busy stage channel that has to be sent again later.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.VoiceJoinQueuedGatewayData.GuildId">
+            <summary>
+            The guild the stage belongs to.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.VoiceJoinQueuedGatewayData.ChannelId">
+            <summary>
+            The stage channel.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.VoiceJoinQueuedGatewayData.RetryAfterMs">
+            <summary>
+            The milliseconds to wait before sending the join again.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.Gateway.StageAudienceListUpdateGatewayData">
+            <summary>
+            A stage audience list the session subscribed to with <see cref="P:Fluxer.Net.Gateway.GuildSubscription.StageAudience"/> changed.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListUpdateGatewayData.GuildId">
+            <summary>
+            The guild the stage belongs to.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListUpdateGatewayData.ChannelId">
+            <summary>
+            The stage channel.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListUpdateGatewayData.Count">
+            <summary>
+            Members in the audience.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListUpdateGatewayData.Operations">
+            <summary>
+            The ranges of the list to replace, in order.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.Gateway.StageAudienceListOperation">
+            <summary>
+            Replaces one range of a stage audience list.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListOperation.Op">
+            <summary>
+            The kind of operation, always <c>SYNC</c>.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListOperation.Range">
+            <summary>
+            The inclusive <c>[start, end]</c> range this operation replaces.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListOperation.Items">
+            <summary>
+            The items that replace the range.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.Gateway.StageAudienceListItem">
+            <summary>
+            One member in a stage audience list.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListItem.UserId">
+            <summary>
+            The audience member.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListItem.ConnectionId">
+            <summary>
+            The member's voice connection.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListItem.IsSuppressed">
+            <summary>
+            False while the member has an open invite to speak.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListItem.RequestToSpeakTimestamp">
+            <summary>
+            When the member raised a hand or was invited, or null otherwise.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListItem.IsModerator">
+            <summary>
+            Whether the member is a stage moderator.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListItem.User">
+            <summary>
+            The member's user, with only the fields Fluxer has cached.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.StageAudienceListItem.Nickname">
+            <summary>
+            The member's nickname in the guild.
+            </summary>
+        </member>
         <member name="T:Fluxer.Net.Gateway.Events">
             <summary>
             The gateway dispatch names of the events, as Fluxer sends them.
@@ -24718,6 +25245,41 @@
         <member name="F:Fluxer.Net.Gateway.Events.VoiceServerUpdated">
             <summary>
             The dispatch name of a voice server being assigned or changed.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.Gateway.Events.VoiceJoinQueued">
+            <summary>
+            The dispatch name of a stage join that has to be sent again later.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.Gateway.Events.StageInstanceCreated">
+            <summary>
+            The dispatch name of a stage going live.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.Gateway.Events.StageInstanceUpdated">
+            <summary>
+            The dispatch name of a live stage being changed.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.Gateway.Events.StageInstanceDeleted">
+            <summary>
+            The dispatch name of a stage ending.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.Gateway.Events.StageCountsUpdated">
+            <summary>
+            The dispatch name of the counts of a stage channel changing.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.Gateway.Events.StageVoiceStatesSynced">
+            <summary>
+            The dispatch name of the voice states of a watched stage being replaced.
+            </summary>
+        </member>
+        <member name="F:Fluxer.Net.Gateway.Events.StageAudienceListUpdated">
+            <summary>
+            The dispatch name of a stage audience list being updated.
             </summary>
         </member>
         <member name="F:Fluxer.Net.Gateway.Events.CallCreated">
@@ -25898,6 +26460,78 @@
             Occurs when voice server information is updated (used for establishing voice connections).
             </summary>
         </member>
+        <member name="T:Fluxer.Net.Gateway.FluxerGatewayClient.VoiceJoinQueuedEvent">
+            <summary>
+            Delegate for VOICE_JOIN_QUEUED events when a join to a busy stage has to be sent again.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.FluxerGatewayClient.VoiceJoinQueued">
+            <summary>
+            Occurs when a join to a busy stage channel was not admitted yet and has to be sent again later.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.Gateway.FluxerGatewayClient.StageInstanceCreatedEvent">
+            <summary>
+            Delegate for STAGE_INSTANCE_CREATE events when a stage goes live.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.FluxerGatewayClient.StageInstanceCreated">
+            <summary>
+            Occurs when a stage goes live.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.Gateway.FluxerGatewayClient.StageInstanceUpdatedEvent">
+            <summary>
+            Delegate for STAGE_INSTANCE_UPDATE events when a live stage changes.
+            </summary>
+            <param name="before">The cached stage from before the change, or null when it wasn't cached.</param>
+            <param name="after">The stage after the change.</param>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.FluxerGatewayClient.StageInstanceUpdated">
+            <summary>
+            Occurs when a live stage changes.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.Gateway.FluxerGatewayClient.StageInstanceDeletedEvent">
+            <summary>
+            Delegate for STAGE_INSTANCE_DELETE events when a stage ends.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.FluxerGatewayClient.StageInstanceDeleted">
+            <summary>
+            Occurs when a stage ends.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.Gateway.FluxerGatewayClient.StageCountsUpdatedEvent">
+            <summary>
+            Delegate for STAGE_COUNTS_UPDATE events when the counts of a stage channel change.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.FluxerGatewayClient.StageCountsUpdated">
+            <summary>
+            Occurs when the counts of a stage channel change.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.Gateway.FluxerGatewayClient.StageVoiceStatesSyncedEvent">
+            <summary>
+            Delegate for STAGE_VOICE_STATES_SYNC events when the voice states of a watched stage are replaced.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.FluxerGatewayClient.StageVoiceStatesSynced">
+            <summary>
+            Occurs when the cached voice states of a stage channel were replaced after starting or stopping to watch it.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.Gateway.FluxerGatewayClient.StageAudienceListUpdatedEvent">
+            <summary>
+            Delegate for STAGE_AUDIENCE_LIST_UPDATE events when a subscribed audience list changes.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.FluxerGatewayClient.StageAudienceListUpdated">
+            <summary>
+            Occurs when a stage audience list the session subscribed to changes.
+            </summary>
+        </member>
         <member name="T:Fluxer.Net.Gateway.FluxerGatewayClient.GuildBanAddedEvent">
             <summary>
             Delegate for GUILD_BAN_ADD events when a user is banned from a guild.
@@ -26816,6 +27450,18 @@
             Raises <see cref="P:Fluxer.Net.Gateway.FluxerGatewayClient.ThreadMemberListUpdated"/>.
             </summary>
         </member>
+        <member name="P:Fluxer.Net.Gateway.GuildSubscription.StageAudience">
+            <summary>
+            Audience list windows of one stage channel to subscribe to, keyed by channel ID. At most 3 ranges of <c>[start, end]</c> with at most 100 positions each.
+            Raises <see cref="P:Fluxer.Net.Gateway.FluxerGatewayClient.StageAudienceListUpdated"/>.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.Gateway.GuildSubscription.StageWatch">
+            <summary>
+            The stage channels the session watches, at most 2. Replaces the previous list, and an empty list clears it.
+            Raises <see cref="P:Fluxer.Net.Gateway.FluxerGatewayClient.StageVoiceStatesSynced"/>.
+            </summary>
+        </member>
         <member name="T:Fluxer.Net.Gateway.HeartbeatPacket">
             <summary>
             The heartbeat sent to the gateway at the interval from Hello.
@@ -27088,6 +27734,123 @@
         <member name="F:Fluxer.Net.OAuth.FluxerOAuthDefaults.UserInformationEndpoint">
             <summary>
             The OAuth user information endpoint of the main instance.
+            </summary>
+        </member>
+        <member name="T:Fluxer.Net.OAuth.FluxerOAuthExtensions">
+            <summary>
+            Extension methods that register Fluxer clients and Fluxer sign-in with ASP.NET Core.
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.OAuth.FluxerOAuthExtensions.AddFluxerClient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String,Fluxer.Net.FluxerConfig)">
+            <summary>
+            Registers a <see cref="T:Fluxer.Net.FluxerClient"/> as a singleton in the service collection.
+            </summary>
+            <param name="services">The service collection.</param>
+            <param name="token">The token of the client.</param>
+            <param name="config">The settings to use. Defaults are used when null.</param>
+            <returns>The service collection.</returns>
+        </member>
+        <member name="M:Fluxer.Net.OAuth.FluxerOAuthExtensions.AddFluxerOAuth(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.UInt64,System.String,Fluxer.Net.FluxerConfig)">
+            <summary>
+            Registers a <see cref="T:Fluxer.Net.OAuth.FluxerOAuthClient"/> as a singleton in the service collection.
+            </summary>
+            <param name="services">The service collection.</param>
+            <param name="clientId">The client id of the OAuth app.</param>
+            <param name="clientSecret">The client secret of the OAuth app.</param>
+            <param name="config">The settings to use. Defaults are used when null.</param>
+            <returns>The service collection.</returns>
+        </member>
+        <member name="M:Fluxer.Net.OAuth.FluxerOAuthExtensions.GetFluxerClaims(System.Security.Claims.ClaimsPrincipal,Fluxer.Net.FluxerBaseClient)">
+            <summary>
+            Reads the Fluxer user from the claims of a signed-in principal.
+            </summary>
+            <param name="principal">The signed-in user.</param>
+            <param name="client">The client the user is read with.</param>
+            <returns>The Fluxer user.</returns>
+        </member>
+        <member name="M:Fluxer.Net.OAuth.FluxerOAuthExtensions.AddFluxer(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.Action{Fluxer.Net.OAuth.FluxerOAuthOptions})">
+            <summary>
+            Adds Fluxer sign-in under the default scheme name.
+            </summary>
+            <param name="builder">The authentication builder.</param>
+            <param name="configuration">Configures the sign-in options.</param>
+            <returns>The authentication builder.</returns>
+        </member>
+        <member name="M:Fluxer.Net.OAuth.FluxerOAuthExtensions.AddFluxer(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.String,System.Action{Fluxer.Net.OAuth.FluxerOAuthOptions})">
+            <summary>
+            Adds Fluxer sign-in under the given scheme name.
+            </summary>
+            <param name="builder">The authentication builder.</param>
+            <param name="scheme">The authentication scheme name.</param>
+            <param name="configuration">Configures the sign-in options.</param>
+            <returns>The authentication builder.</returns>
+        </member>
+        <member name="M:Fluxer.Net.OAuth.FluxerOAuthExtensions.AddFluxer(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.String,System.String,System.Action{Fluxer.Net.OAuth.FluxerOAuthOptions})">
+            <summary>
+            Adds Fluxer sign-in under the given scheme name and display caption.
+            </summary>
+            <param name="builder">The authentication builder.</param>
+            <param name="scheme">The authentication scheme name.</param>
+            <param name="caption">The display name of the sign-in.</param>
+            <param name="configuration">Configures the sign-in options.</param>
+            <returns>The authentication builder.</returns>
+        </member>
+        <member name="T:Fluxer.Net.OAuth.FluxerOAuthHandler">
+            <summary>
+            The ASP.NET Core OAuth handler that signs users in with Fluxer.
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.OAuth.FluxerOAuthHandler.#ctor(Microsoft.Extensions.Options.IOptionsMonitor{Fluxer.Net.OAuth.FluxerOAuthOptions},Microsoft.Extensions.Logging.ILoggerFactory,System.Text.Encodings.Web.UrlEncoder,Microsoft.AspNetCore.Authentication.ISystemClock)">
+            <summary>
+            Creates the OAuth handler for Fluxer sign-in.
+            </summary>
+            <param name="options">The sign-in options.</param>
+            <param name="logger">The logger factory.</param>
+            <param name="encoder">The URL encoder.</param>
+            <param name="clock">The system clock.</param>
+        </member>
+        <member name="M:Fluxer.Net.OAuth.FluxerOAuthHandler.BuildChallengeUrl(Microsoft.AspNetCore.Authentication.AuthenticationProperties,System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:Fluxer.Net.OAuth.FluxerOAuthHandler.CreateTicketAsync(System.Security.Claims.ClaimsIdentity,Microsoft.AspNetCore.Authentication.AuthenticationProperties,Microsoft.AspNetCore.Authentication.OAuth.OAuthTokenResponse)">
+            <inheritdoc />
+        </member>
+        <member name="T:Fluxer.Net.OAuth.FluxerOAuthOptions">
+            <summary>
+            The options of the Fluxer sign-in handler.
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.OAuth.FluxerOAuthOptions.#ctor">
+            <summary>
+            Creates options that use the main Fluxer instance, map the user's claims and request the identify scope.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.OAuth.FluxerOAuthOptions.Prompt">
+            <summary>
+            The prompt value sent with the authorization request. Not sent when null or empty.
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.OAuth.FluxerOAuthOptions.UseInstance(System.String)">
+            <summary>
+            Points the sign in at an instance's API, such as <c>https://api.example.org</c> or
+            <c>https://api.example.org/v1</c>.
+            </summary>
+            <param name="apiUrl">The instance's public API URL.</param>
+            <returns>These options.</returns>
+        </member>
+        <member name="P:Fluxer.Net.OAuth.FluxerOAuthOptions.EmailScope">
+            <summary>
+            Whether to request the email scope.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.OAuth.FluxerOAuthOptions.GuildsScope">
+            <summary>
+            Whether to request the guilds scope.
+            </summary>
+        </member>
+        <member name="P:Fluxer.Net.OAuth.FluxerOAuthOptions.ConnectionsScope">
+            <summary>
+            Whether to request the connections scope.
             </summary>
         </member>
         <member name="T:Fluxer.Net.RateLimiting.BucketId">
@@ -28319,6 +29082,68 @@
         <member name="M:Fluxer.Net.RoleHelpers.RemoveMemberAsync(Fluxer.Net.Role,Fluxer.Net.GuildMember,Fluxer.Net.Rest.RequestOptions)">
             <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.RemoveMemberRoleAsync(System.UInt64,System.UInt64,System.UInt64,Fluxer.Net.Rest.RequestOptions)" />
         </member>
+        <member name="T:Fluxer.Net.StageHelpers">
+            <summary>
+            Http methods for stage channels.
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.StageHelpers.StartStageAsync(Fluxer.Net.IStageChannel,System.String,System.Boolean,Fluxer.Net.Rest.RequestOptions)">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.CreateStageInstanceAsync(System.UInt64,System.String,System.Boolean,Fluxer.Net.Rest.RequestOptions)" />
+        </member>
+        <member name="M:Fluxer.Net.StageHelpers.GetStageInstanceAsync(Fluxer.Net.IStageChannel,Fluxer.Net.Rest.RequestOptions)">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.GetStageInstanceAsync(System.UInt64,Fluxer.Net.Rest.RequestOptions)" />
+        </member>
+        <member name="M:Fluxer.Net.StageHelpers.ModifyStageAsync(Fluxer.Net.IStageChannel,System.String,Fluxer.Net.Rest.RequestOptions)">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.ModifyStageInstanceAsync(System.UInt64,System.String,Fluxer.Net.Rest.RequestOptions)" />
+        </member>
+        <member name="M:Fluxer.Net.StageHelpers.EndStageAsync(Fluxer.Net.IStageChannel,System.Boolean,Fluxer.Net.Rest.RequestOptions)">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.DeleteStageInstanceAsync(System.UInt64,System.Boolean,Fluxer.Net.Rest.RequestOptions)" />
+        </member>
+        <member name="M:Fluxer.Net.StageHelpers.ModifyAsync(Fluxer.Net.StageInstance,System.String,Fluxer.Net.Rest.RequestOptions)">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.ModifyStageInstanceAsync(System.UInt64,System.String,Fluxer.Net.Rest.RequestOptions)" />
+        </member>
+        <member name="M:Fluxer.Net.StageHelpers.DeleteAsync(Fluxer.Net.StageInstance,System.Boolean,Fluxer.Net.Rest.RequestOptions)">
+            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.DeleteStageInstanceAsync(System.UInt64,System.Boolean,Fluxer.Net.Rest.RequestOptions)" />
+        </member>
+        <member name="M:Fluxer.Net.StageHelpers.RaiseHandAsync(Fluxer.Net.IStageChannel,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Raises the current user's hand in the stage channel.
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.StageHelpers.LowerHandAsync(Fluxer.Net.IStageChannel,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Lowers the current user's hand in the stage channel, or accepts an open invite to speak.
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.StageHelpers.BecomeSpeakerAsync(Fluxer.Net.IStageChannel,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Makes the current user a speaker in the stage channel.
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.StageHelpers.MoveToAudienceAsync(Fluxer.Net.IStageChannel,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Moves the current user to the audience of the stage channel.
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.StageHelpers.InviteToSpeakAsync(Fluxer.Net.IStageChannel,System.UInt64,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Invites a member to speak in the stage channel, or makes a bot a speaker.
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.StageHelpers.MoveToAudienceAsync(Fluxer.Net.IStageChannel,System.UInt64,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Moves a member to the audience of the stage channel.
+            </summary>
+        </member>
+        <member name="M:Fluxer.Net.StageHelpers.FetchVoiceStateAsync(Fluxer.Net.SocketGuild,System.UInt64,Fluxer.Net.Rest.RequestOptions)">
+            <summary>
+            Reads a member's voice state from Fluxer and updates the cache with it.
+            </summary>
+            <remarks>
+            The gateway does not report who is in the audience of a stage channel, so a cached member can look like they are not in voice.
+            </remarks>
+            <returns>The cached voice state, or null when the member is not in voice or is not cached.</returns>
+        </member>
         <member name="T:Fluxer.Net.ThreadHelpers">
             <summary>
             Http methods for <see cref="T:Fluxer.Net.Channel"/> class. 
@@ -28397,50 +29222,6 @@
             <inheritdoc cref="M:Fluxer.Net.UserHelpers.CreateGroupChannelAsync(Fluxer.Net.CurrentUser,System.Collections.Generic.HashSet{System.UInt64},Fluxer.Net.Rest.RequestOptions)" />
         </member>
         <member name="M:Fluxer.Net.UserHelpers.CreateGroupChannelAsync(Fluxer.Net.CurrentUser,System.Collections.Generic.HashSet{System.UInt64},Fluxer.Net.Rest.RequestOptions)">
-            <summary>
-            Create a <see cref="T:Fluxer.Net.GroupChannel"/>.
-            </summary>
-        </member>
-        <member name="M:Fluxer.Net.UserHelpers.GetProfileAsync(Fluxer.Net.User,System.Nullable{System.UInt64},System.Boolean,System.Boolean,Fluxer.Net.Rest.RequestOptions)">
-            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.GetUserProfileAsync(System.UInt64,System.Nullable{System.UInt64},System.Boolean,System.Boolean,Fluxer.Net.Rest.RequestOptions)" />
-        </member>
-        <member name="T:Fluxer.Net.WebhookHelpers">
-            <summary>
-            Http methods for <see cref="T:Fluxer.Net.Webhook"/> class. 
-            </summary>
-        </member>
-        <member name="M:Fluxer.Net.WebhookHelpers.GetUrl(Fluxer.Net.Webhook)">
-            <summary>
-            The webhook's execute URL, or null when the webhook has no token.
-            </summary>
-        </member>
-        <member name="M:Fluxer.Net.WebhookHelpers.DeleteAsync(Fluxer.Net.Webhook,Fluxer.Net.Rest.RequestOptions)">
-            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.DeleteWebhookWithTokenAsync(System.UInt64,System.String,Fluxer.Net.Rest.RequestOptions)" />
-        </member>
-        <member name="M:Fluxer.Net.WebhookHelpers.ModifyAsync(Fluxer.Net.Webhook,Fluxer.Net.WebhookJson,Fluxer.Net.Rest.RequestOptions)">
-            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.UpdateWebhookWithTokenAsync``1(System.UInt64,System.String,``0,Fluxer.Net.Rest.RequestOptions)" />
-        </member>
-        <member name="M:Fluxer.Net.WebhookHelpers.SendMessageAsync(Fluxer.Net.Webhook,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},System.String,System.String,Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Nullable{System.Boolean},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions)">
-            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.ExecuteWebhookAsync(System.UInt64,System.String,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},System.String,System.String,Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Nullable{System.Boolean},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64},System.String,System.Collections.Generic.List{System.UInt64})" />
-        </member>
-        <member name="M:Fluxer.Net.WebhookHelpers.SendMessageWaitAsync(Fluxer.Net.Webhook,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},System.String,System.String,Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Nullable{System.Boolean},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions)">
-            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.ExecuteWebhookWaitAsync(System.UInt64,System.String,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},System.String,System.String,Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Nullable{System.Boolean},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64},System.String,System.Collections.Generic.List{System.UInt64})" />
-        </member>
-        <member name="M:Fluxer.Net.WebhookHelpers.DeleteMessageAsync(Fluxer.Net.Webhook,Fluxer.Net.Message,Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64})">
-            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.DeleteWebhookMessageAsync(System.UInt64,System.String,System.UInt64,Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64})" />
-        </member>
-        <member name="M:Fluxer.Net.WebhookHelpers.DeleteMessageAsync(Fluxer.Net.Webhook,System.UInt64,Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64})">
-            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.DeleteWebhookMessageAsync(System.UInt64,System.String,System.UInt64,Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64})" />
-        </member>
-        <member name="M:Fluxer.Net.WebhookHelpers.EditMessageAsync(Fluxer.Net.Webhook,System.UInt64,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions)">
-            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.EditWebhookMessageAsync(System.UInt64,System.String,System.UInt64,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64})" />
-        </member>
-        <member name="M:Fluxer.Net.WebhookHelpers.EditMessageAsync(Fluxer.Net.Webhook,Fluxer.Net.Message,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions)">
-            <inheritdoc cref="M:Fluxer.Net.Rest.FluxerApiClient.EditWebhookMessageAsync(System.UInt64,System.String,System.UInt64,System.String,System.Collections.Generic.List{Fluxer.Net.Rest.EmbedRequest},Fluxer.Net.Rest.MessageReferenceRequest,Fluxer.Net.Rest.AllowedMentionsRequest,Fluxer.Net.MessageFlag,System.String,System.Nullable{System.UInt64},System.Collections.Generic.List{System.UInt64},System.Collections.Generic.List{Fluxer.Net.Rest.AttachmentRequest},Fluxer.Net.Rest.RequestOptions,System.Nullable{System.UInt64})" />
-        </member>
-    </members>
-</doc>
-r.Net.UserHelpers.CreateGroupChannelAsync(Fluxer.Net.CurrentUser,System.Collections.Generic.HashSet{System.UInt64},Fluxer.Net.Rest.RequestOptions)">
             <summary>
             Create a <see cref="T:Fluxer.Net.GroupChannel"/>.
             </summary>

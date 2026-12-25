@@ -43,6 +43,16 @@ public class VoiceState : Entity, IVoiceState
     public bool IsSuppressed { get; private set; }
 
     /// <inheritdoc />
+    public DateTimeOffset? RequestToSpeakTimestamp { get; private set; }
+
+    /// <summary>
+    /// The role of the user in a stage channel.
+    /// </summary>
+    public StageRole StageRole => IsSuppressed
+        ? RequestToSpeakTimestamp.HasValue ? StageRole.RaisedHand : StageRole.Audience
+        : RequestToSpeakTimestamp.HasValue ? StageRole.Invited : StageRole.Speaker;
+
+    /// <inheritdoc />
     public string[] ViewerStreamKeys { get; private set; }
 
     /// <inheritdoc />
@@ -82,6 +92,7 @@ public class VoiceState : Entity, IVoiceState
         IsSelfStream = json.IsSelfStream;
         IsSelfVideo = json.IsSelfVideo;
         IsSuppressed = json.IsSuppressed;
+        RequestToSpeakTimestamp = json.RequestToSpeakTimestamp;
         ViewerStreamKeys = json.ViewerStreamKeys;
         if (json.Member != null)
             Member = GuildMember.Create(Client, json.Member);

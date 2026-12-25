@@ -13,6 +13,13 @@ public class SocketVoiceState : VoiceState
     /// </summary>
     public Channel? Channel { get; private set; }
 
+    private static long _lastOrder;
+
+    /// <summary>
+    /// A number that grows with each new voice connection, so the newest connection of a member has the highest value.
+    /// </summary>
+    internal long ConnectedOrder { get; set; } = Interlocked.Increment(ref _lastOrder);
+
     internal SocketVoiceState(FluxerBaseClient client) : base(client)
     {
 

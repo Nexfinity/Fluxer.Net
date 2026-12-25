@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using Fluxer.Net.Gateway;
+using Fluxer.Net.Rest;
 
 namespace Fluxer.Net.Voice;
 
@@ -33,7 +34,17 @@ public sealed class FluxerVoiceClient : IVoiceProvider, IDisposable
         _client.Gateway.VoiceServerUpdated += OnVoiceServerUpdated;
         _client.Gateway.VoiceStateUpdated += OnVoiceStateUpdated;
         _client.Gateway.GatewayErrorReceived += OnGatewayError;
+        _client.Gateway.VoiceJoinQueued += OnVoiceJoinQueued;
     }
+
+    /// <summary>
+    /// Whether the bot makes itself a speaker after joining a stage channel, which needs the Mute Members permission there.
+    /// </summary>
+    /// <remarks>
+    /// Everyone joins a stage in the audience, where no audio can be sent. Without the permission the bot stays there
+    /// until a stage moderator invites it to speak.
+    /// </remarks>
+    public bool SpeakOnStages { get; set; } = true;
 
     /// <summary>
     /// How long to wait for Fluxer to answer a join with a voice server.
@@ -199,6 +210,7 @@ public sealed class FluxerVoiceClient : IVoiceProvider, IDisposable
         _client.Gateway.VoiceServerUpdated -= OnVoiceServerUpdated;
         _client.Gateway.VoiceStateUpdated -= OnVoiceStateUpdated;
         _client.Gateway.GatewayErrorReceived -= OnGatewayError;
+        _client.Gateway.VoiceJoinQueued -= OnVoiceJoinQueued;
 
         foreach (FluxerVoiceConnection connection in _pendingCloses.Keys)
             CancelClose(connection);
@@ -243,12 +255,12 @@ public sealed class FluxerVoiceClient : IVoiceProvider, IDisposable
             string? connectionId = existing != null
                 ? existing.ConnectionId ?? StrayConnectionId(existing.ChannelId)
                 : StrayConnectionId(channelId);
-            _client.Gateway.UpdateVoiceState(guildId, channelId, selfMute, selfDeaf, connectionId);
-
             VoiceServer server;
             try
             {
-                server = await pending.Source.Task.WaitAsync(JoinTimeout, cancellationToken).ConfigureAwait(false);
+                server = await WaitForServerAsync(pending,
+                    () => _client.Gateway.UpdateVoiceState(guildId, channelId, selfMute, selfDeaf, connectionId),
+                    cancellationToken).ConfigureAwait(false);
             }
             catch (TimeoutException)
             {
@@ -257,10 +269,29 @@ public sealed class FluxerVoiceClient : IVoiceProvider, IDisposable
                 throw new VoiceJoinTimeoutException(guildId);
             }
 
+            bool stage = IsStage(channelId);
+            bool speaker = !stage;
+            if (stage && SpeakOnStages && CanBecomeSpeaker(guildId, channelId))
+            {
+                TaskCompletionSource<VoiceServer> promoted = pending.Rearm();
+                if (await BecomeSpeakerAsync(guildId, channelId, cancellationToken).ConfigureAwait(false))
+                {
+                    speaker = true;
+                    try
+                    {
+                        server = await promoted.Task.WaitAsync(MoveTimeout, cancellationToken).ConfigureAwait(false);
+                    }
+                    catch (TimeoutException)
+                    {
+                    }
+                }
+            }
+
             FluxerVoiceConnection connection = existing ?? Track(new FluxerVoiceConnection(this, guildId, channelId));
+            connection.Speaker = speaker;
             try
             {
-                await connection.ConnectAsync(server, cancellationToken).ConfigureAwait(false);
+                await connection.ConnectAsync(server, stage, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -277,6 +308,53 @@ public sealed class FluxerVoiceClient : IVoiceProvider, IDisposable
         {
             _pendingJoins.TryRemove(new KeyValuePair<ulong, PendingJoin>(channelId, pending));
         }
+    }
+
+    private async Task<VoiceServer> WaitForServerAsync(PendingJoin pending, Action sendJoin, CancellationToken cancellationToken)
+    {
+        while (true)
+        {
+            TaskCompletionSource<int> queued = pending.WatchQueue();
+            sendJoin();
+            Task<VoiceServer> server = pending.Source.Task;
+            Task first = await Task.WhenAny(server, queued.Task).WaitAsync(JoinTimeout, cancellationToken).ConfigureAwait(false);
+            if (first == server)
+                return await server.ConfigureAwait(false);
+
+            int wait = Math.Max(await queued.Task.ConfigureAwait(false), 0) + Random.Shared.Next(250);
+            await Task.WhenAny(server, Task.Delay(wait, cancellationToken)).ConfigureAwait(false);
+            cancellationToken.ThrowIfCancellationRequested();
+            if (server.IsCompleted)
+                return await server.ConfigureAwait(false);
+        }
+    }
+
+    private async Task<bool> BecomeSpeakerAsync(ulong guildId, ulong channelId, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await _client.Rest.ModifyCurrentUserVoiceStateAsync(guildId,
+                new UpdateCurrentUserVoiceStateRequest { ChannelId = channelId, Suppress = false },
+                new RequestOptions { CancelToken = cancellationToken }).ConfigureAwait(false);
+            return true;
+        }
+        catch (FluxerApiException)
+        {
+            return false;
+        }
+    }
+
+    private bool CanBecomeSpeaker(ulong guildId, ulong channelId) =>
+        _client.Gateway.GetChannel(channelId) is not { } channel
+        || _client.Gateway.GetGuild(guildId)?.CurrentMember is not { } member
+        || member.GetPermissions(channel).MuteMembers;
+
+    private bool IsStage(ulong channelId) => _client.Gateway.GetChannel(channelId)?.Type == ChannelType.GuildStageVoice;
+
+    private void OnVoiceJoinQueued(VoiceJoinQueuedGatewayData queued)
+    {
+        if (_pendingJoins.TryGetValue(queued.ChannelId, out PendingJoin? pending))
+            pending.Queued?.TrySetResult(queued.RetryAfterMs);
     }
 
     private void OnVoiceServerUpdated(VoiceServer server)
@@ -317,8 +395,12 @@ public sealed class FluxerVoiceClient : IVoiceProvider, IDisposable
 
             ForgetConnectionId(state.ConnectionId, channelId);
             _connectionIds[channelId] = new ConnectionRecord(guildId, state.ConnectionId);
-            if (FindByConnectionId(state.ConnectionId) is { } moved)
-                Move(moved, channelId);
+            FluxerVoiceConnection? own = FindByConnectionId(state.ConnectionId);
+            if (own != null)
+                Move(own, channelId);
+            own ??= _connections.GetValueOrDefault(channelId);
+            if (own != null && IsStage(channelId))
+                _ = own.ApplyStageRoleAsync(state.IsSuppressed);
             return;
         }
 
@@ -384,6 +466,8 @@ public sealed class FluxerVoiceClient : IVoiceProvider, IDisposable
         int bitrate = _client.Gateway.GetChannel(channelId)?.Bitrate is > 0 and var channelBitrate ? channelBitrate : DefaultBitrate;
         if (bitrate <= 512)
             bitrate *= 1000;
+        if (IsStage(channelId))
+            bitrate = Math.Min(bitrate, 64000);
         return (uint)Math.Clamp(bitrate, 8000, 510000);
     }
 
@@ -456,7 +540,7 @@ public sealed class FluxerVoiceClient : IVoiceProvider, IDisposable
     {
         try
         {
-            await connection.ConnectAsync(server, CancellationToken.None).ConfigureAwait(false);
+            await connection.ConnectAsync(server, IsStage(server.ChannelId), CancellationToken.None).ConfigureAwait(false);
             Move(connection, server.ChannelId);
         }
         catch (ObjectDisposedException)
@@ -482,7 +566,15 @@ public sealed class FluxerVoiceClient : IVoiceProvider, IDisposable
 
         public FluxerVoiceConnection? Connection { get; set; } = connection;
 
-        public TaskCompletionSource<VoiceServer> Source { get; } = new TaskCompletionSource<VoiceServer>(TaskCreationOptions.RunContinuationsAsynchronously);
+        public TaskCompletionSource<VoiceServer> Source { get; private set; } = new TaskCompletionSource<VoiceServer>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public TaskCompletionSource<int>? Queued { get; private set; }
+
+        public TaskCompletionSource<VoiceServer> Rearm() =>
+            Source = new TaskCompletionSource<VoiceServer>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public TaskCompletionSource<int> WatchQueue() =>
+            Queued = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
     }
 
     private readonly record struct ConnectionRecord(ulong GuildId, string ConnectionId);

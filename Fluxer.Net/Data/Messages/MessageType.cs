@@ -66,6 +66,31 @@ public enum MessageType
     ThreadStarterMessage = 21,
 
     /// <summary>
+    /// System message indicating a stage started.
+    /// </summary>
+    StageStart = 27,
+
+    /// <summary>
+    /// System message indicating a stage ended.
+    /// </summary>
+    StageEnd = 28,
+
+    /// <summary>
+    /// System message indicating a member became a stage speaker.
+    /// </summary>
+    StageSpeaker = 29,
+
+    /// <summary>
+    /// System message indicating a member raised a hand in a stage.
+    /// </summary>
+    StageRaiseHand = 30,
+
+    /// <summary>
+    /// System message indicating the topic of a stage changed.
+    /// </summary>
+    StageTopic = 31,
+
+    /// <summary>
     /// System message.
     /// </summary>
     SystemMessage = 99,

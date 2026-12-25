@@ -28,4 +28,12 @@ public class VoiceServerJson : IVoiceServer
     /// <inheritdoc />
     [JsonProperty("e2ee_key")]
     public string? E2EEKey { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("room")]
+    public string? Room { get; set; }
+
+    /// <inheritdoc />
+    [JsonProperty("shard")]
+    public int? Shard { get; set; }
 }

@@ -3457,6 +3457,137 @@ public class FluxerApiClient : FluxerBaseApiClient
 
     #endregion
 
+    #region Stages API
+    /// <summary>
+    /// Starts a stage in a stage channel.
+    /// </summary>
+    /// <remarks>
+    /// Requires a stage moderator, and <see cref="ChannelPermissions.MentionEveryone"/> to send the start notification.
+    /// </remarks>
+    /// <param name="channelId">The ID of the stage channel.</param>
+    /// <param name="topic">The topic of the stage, 1 to 120 characters.</param>
+    /// <param name="sendStartNotification">Whether the start message mentions everyone who can view the channel.</param>
+    /// <param name="options">Request options, such as the audit log reason.</param>
+    /// <returns><see cref="StageInstance"/></returns>
+    public async Task<StageInstance> CreateStageInstanceAsync(ulong channelId, string topic, bool sendStartNotification = false, RequestOptions? options = null)
+    {
+        StageInstanceJson json = await SendRequestAsync<StageInstanceJson, CreateStageInstanceRequest>(HttpMethod.Post, "/stage-instances", new CreateStageInstanceRequest
+        {
+            ChannelId = channelId,
+            Topic = topic,
+            SendStartNotification = sendStartNotification ? true : null
+        }, true, options: options);
+        return StageInstance.Create(_client, json);
+    }
+
+    /// <summary>
+    /// Gets the live stage of a stage channel.
+    /// </summary>
+    /// <remarks>
+    /// Requires <see cref="ChannelPermissions.ViewChannel"/>.
+    /// </remarks>
+    /// <returns><see cref="StageInstance"/>, or null when the stage is not live.</returns>
+    public async Task<StageInstance?> GetStageInstanceAsync(ulong channelId, RequestOptions? options = null)
+    {
+        StageInstanceJson? json = await SendRequestAsync<StageInstanceJson>(HttpMethod.Get, $"/stage-instances/{channelId}", false, options: options);
+        if (json == null)
+            return null;
+
+        return StageInstance.Create(_client, json);
+    }
+
+    /// <summary>
+    /// Changes the topic of a live stage.
+    /// </summary>
+    /// <remarks>
+    /// Requires a stage moderator.
+    /// </remarks>
+    /// <param name="channelId">The ID of the stage channel.</param>
+    /// <param name="topic">The new topic of the stage, 1 to 120 characters.</param>
+    /// <param name="options">Request options, such as the audit log reason.</param>
+    /// <returns><see cref="StageInstance"/></returns>
+    public async Task<StageInstance> ModifyStageInstanceAsync(ulong channelId, string topic, RequestOptions? options = null)
+    {
+        StageInstanceJson json = await SendRequestAsync<StageInstanceJson, UpdateStageInstanceRequest>(HttpMethod.Patch, $"/stage-instances/{channelId}", new UpdateStageInstanceRequest
+        {
+            Topic = topic
+        }, true, options: options);
+        return StageInstance.Create(_client, json);
+    }
+
+    /// <summary>
+    /// Ends a live stage.
+    /// </summary>
+    /// <remarks>
+    /// Requires a stage moderator, and <see cref="ChannelPermissions.MoveMembers"/> to disconnect everyone.
+    /// </remarks>
+    /// <param name="channelId">The ID of the stage channel.</param>
+    /// <param name="disconnectAll">Whether to also disconnect everyone from the stage.</param>
+    /// <param name="options">Request options, such as the audit log reason.</param>
+    public async Task DeleteStageInstanceAsync(ulong channelId, bool disconnectAll = false, RequestOptions? options = null)
+        => await SendRequestRawAsync(HttpMethod.Delete, $"/stage-instances/{channelId}{(disconnectAll ? "?disconnect_all=true" : "")}", true, options: options);
+
+    /// <summary>
+    /// Gets the current user's voice state in a guild.
+    /// </summary>
+    /// <returns><see cref="VoiceState"/>, or null when the current user is not in voice in the guild.</returns>
+    public async Task<VoiceState?> GetCurrentUserVoiceStateAsync(ulong guildId, RequestOptions? options = null)
+    {
+        VoiceStateJson? json = await SendRequestAsync<VoiceStateJson>(HttpMethod.Get, $"/guilds/{guildId}/voice-states/@me", false, options: options);
+        if (json == null)
+            return null;
+
+        return VoiceState.Create(_client, json);
+    }
+
+    /// <summary>
+    /// Gets a member's voice state in a guild.
+    /// </summary>
+    /// <remarks>
+    /// Requires <see cref="ChannelPermissions.ViewChannel"/> and <see cref="ChannelPermissions.Connect"/> in the member's channel.
+    /// </remarks>
+    /// <returns><see cref="VoiceState"/>, or null when the member is not in voice in the guild.</returns>
+    public async Task<VoiceState?> GetUserVoiceStateAsync(ulong guildId, ulong userId, RequestOptions? options = null)
+    {
+        VoiceStateJson? json = await GetUserVoiceStateJsonAsync(guildId, userId, options);
+        if (json == null)
+            return null;
+
+        return VoiceState.Create(_client, json);
+    }
+
+    internal Task<VoiceStateJson?> GetUserVoiceStateJsonAsync(ulong guildId, ulong userId, RequestOptions? options = null)
+        => SendRequestAsync<VoiceStateJson>(HttpMethod.Get, $"/guilds/{guildId}/voice-states/{userId}", false, options: options);
+
+    /// <summary>
+    /// Changes the current user's role in a stage channel it is connected to.
+    /// </summary>
+    /// <remarks>
+    /// Raising a hand requires <see cref="ChannelPermissions.RequestToSpeak"/> and a live stage.
+    /// </remarks>
+    public async Task ModifyCurrentUserVoiceStateAsync(ulong guildId, UpdateCurrentUserVoiceStateRequest request, RequestOptions? options = null)
+        => await SendRequestAsync(HttpMethod.Patch, $"/guilds/{guildId}/voice-states/@me", request, true, options: options);
+
+    /// <summary>
+    /// Invites a member to speak in a stage channel, or moves a member to the audience, where a bot becomes a speaker at once.
+    /// </summary>
+    /// <remarks>
+    /// Requires <see cref="ChannelPermissions.MuteMembers"/>.
+    /// </remarks>
+    /// <param name="guildId">The ID of the guild.</param>
+    /// <param name="userId">The ID of the member.</param>
+    /// <param name="channelId">The ID of the stage channel the member is in.</param>
+    /// <param name="suppress">False to invite the member to speak, true to move the member to the audience.</param>
+    /// <param name="options">Request options, such as the audit log reason.</param>
+    public async Task ModifyUserVoiceStateAsync(ulong guildId, ulong userId, ulong channelId, bool suppress, RequestOptions? options = null)
+        => await SendRequestAsync(HttpMethod.Patch, $"/guilds/{guildId}/voice-states/{userId}", new UpdateUserVoiceStateRequest
+        {
+            ChannelId = channelId,
+            Suppress = suppress
+        }, true, options: options);
+
+    #endregion
+
     #region Webhooks API
     /// <summary>
     /// Get webhook in a guild channel.

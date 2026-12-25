@@ -60,6 +60,10 @@ public class VoiceStateJson : IVoiceState
     public bool IsSuppressed { get; set; }
 
     /// <inheritdoc />
+    [JsonProperty("request_to_speak_timestamp")]
+    public DateTimeOffset? RequestToSpeakTimestamp { get; set; }
+
+    /// <inheritdoc />
     [JsonProperty("viewer_stream_keys")]
     public string[] ViewerStreamKeys { get; set; }
 

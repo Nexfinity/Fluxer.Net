@@ -118,6 +118,34 @@ public static class Events
     /// </summary>
     public static string VoiceServerUpdated = "VOICE_SERVER_UPDATE";
     /// <summary>
+    /// The dispatch name of a stage join that has to be sent again later.
+    /// </summary>
+    public static string VoiceJoinQueued = "VOICE_JOIN_QUEUED";
+    /// <summary>
+    /// The dispatch name of a stage going live.
+    /// </summary>
+    public static string StageInstanceCreated = "STAGE_INSTANCE_CREATE";
+    /// <summary>
+    /// The dispatch name of a live stage being changed.
+    /// </summary>
+    public static string StageInstanceUpdated = "STAGE_INSTANCE_UPDATE";
+    /// <summary>
+    /// The dispatch name of a stage ending.
+    /// </summary>
+    public static string StageInstanceDeleted = "STAGE_INSTANCE_DELETE";
+    /// <summary>
+    /// The dispatch name of the counts of a stage channel changing.
+    /// </summary>
+    public static string StageCountsUpdated = "STAGE_COUNTS_UPDATE";
+    /// <summary>
+    /// The dispatch name of the voice states of a watched stage being replaced.
+    /// </summary>
+    public static string StageVoiceStatesSynced = "STAGE_VOICE_STATES_SYNC";
+    /// <summary>
+    /// The dispatch name of a stage audience list being updated.
+    /// </summary>
+    public static string StageAudienceListUpdated = "STAGE_AUDIENCE_LIST_UPDATE";
+    /// <summary>
     /// The dispatch name of a call being created.
     /// </summary>
     public static string CallCreated = "CALL_CREATE";
